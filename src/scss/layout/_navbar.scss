@@ -54,6 +54,11 @@
 	}
 }
 
+/* Correction for meta landing pages with removed header elements */
+.top-navigation .site-logo:first-child {
+	margin-left: 1rem;
+}
+
 @media (min-width: 992px) {
 	.nav-languages .current-language a::after {
 		margin-left: 4px;
