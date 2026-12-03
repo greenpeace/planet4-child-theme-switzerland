@@ -22,6 +22,14 @@ input[autocomplete="family-name"] + div.charleft {
 	display: none;
 }
 
+// Fix for disappearing text in buttons with spinner
+.gform_wrapper.gravity-theme button.gform-button.gform-has-spinner, 
+.gform_wrapper.gravity-theme button.gform-theme-button.gform-has-spinner, 
+.gform_wrapper.gravity-theme button.gform_button.gform-has-spinner {
+	color: var(--color-text-button--cta);
+	padding: 12px 28px 12px 44px !important;
+}
+
 /* Styles for multistep forms */
 .gform_wrapper.gravity-theme {
 	padding: 2rem 1rem;
