@@ -22,7 +22,7 @@ input[autocomplete="family-name"] + div.charleft {
 	display: none;
 }
 
-
+// Fix for disappearing text in buttons with spinner
 .gform_wrapper.gravity-theme button.gform-button.gform-has-spinner, 
 .gform_wrapper.gravity-theme button.gform-theme-button.gform-has-spinner, 
 .gform_wrapper.gravity-theme button.gform_button.gform-has-spinner {
