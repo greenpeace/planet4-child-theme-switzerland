@@ -2,7 +2,7 @@
 // phpcs:ignoreFile
 
 /**
- * The Template for displaying the Issue taxonomy archive (masonry overview page).
+ * The Template for displaying the Issue overview page.
  *
  * @package  WordPress
  * @subpackage  Timber
@@ -11,16 +11,30 @@
 use Timber\Timber;
 
 $context = Timber::context();
-$term = get_queried_object();
+$issue = get_queried_object();
 
 $context['issue'] = array(
-	'name' => $term->name,
-	'title' => get_field('issue_title', 'term_' . $term->term_id),
-	'title_image' => get_field('issue_title_image', 'term_' . $term->term_id),
-	'publication_date' => get_field('issue_publication_date', 'term_' . $term->term_id),
+	'name' => $issue->post_title,
+	'title' => get_field('issue_title', $issue->ID),
+	'title_image' => gpch_magazine_issue_title_image($issue->ID),
+	'publication_date' => get_the_date('Y-m-d', $issue),
 );
 
-$timber_posts = Timber::get_posts();
+$timber_posts = Timber::get_posts(array(
+	'post_type' => 'gpch_magazinearticle',
+	'post_status' => 'publish',
+	'posts_per_page' => -1,
+	'meta_key' => 'magazine_issue',
+	'meta_value' => $issue->ID,
+));
+$articles = iterator_to_array($timber_posts, false);
+usort($articles, function ($first, $second) {
+	$first_position = (int) get_post_meta($first->ID, 'magazine_article_position', true);
+	$second_position = (int) get_post_meta($second->ID, 'magazine_article_position', true);
+	return ($first_position <=> $second_position)
+		?: strcmp(get_post_field('post_date', $second->ID), get_post_field('post_date', $first->ID))
+		?: ($second->ID <=> $first->ID);
+});
 $context['articles'] = array_map(
 	function ($timber_post) {
 		$timber_post->layout_size = get_field('magazine_layout_size', $timber_post->ID) ?: '1x1';
@@ -37,7 +51,7 @@ $context['articles'] = array_map(
 
 		return $timber_post;
 	},
-	iterator_to_array($timber_posts)
+	$articles
 );
 
 Timber::render('taxonomy-gpch_magazine_issue.twig', $context);

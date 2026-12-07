@@ -56,7 +56,7 @@ require_once 'includes/gravity-pdf.php';
 // Custom taxonomy for background articles
 require_once 'includes/background-taxonomy.php';
 
-// Custom taxonomies for Magazine Articles: Issue & Section
+// Magazine Section taxonomy
 require_once 'includes/magazine-taxonomies.php';
 
 // GPCH advanced post settings

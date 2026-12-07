@@ -151,7 +151,7 @@ function gpch_custom_post_gpch_magazinearticle() {
 			'excerpt',
 			'custom-fields',
 		),
-		'taxonomies'          => array( 'gpch_magazine_issue', 'gpch_magazine_section', 'post_tag' ),
+		'taxonomies'          => array( 'gpch_magazine_section', 'post_tag' ),
 		'hierarchical'        => false,
 		'public'              => true,
 		'show_ui'             => true,
@@ -197,6 +197,116 @@ function gpch_include_gpchmagazinearticle_template( $template_path ) {
 }
 
 add_filter( 'template_include', 'gpch_include_gpchmagazinearticle_template', 1 );
+
+/**
+ * Registers the Magazine Issue post type.
+ *
+ * @return void
+ */
+function gpch_register_post_type_magazine_issue() {
+	$labels = [
+		'name'                  => _x( 'Magazine Issues', 'Post Type General Name', 'planet4-child-theme-switzerland' ),
+		'singular_name'         => _x( 'Magazine Issue', 'Post Type Singular Name', 'planet4-child-theme-switzerland' ),
+		'search_items'          => __( 'Search Magazine Issues', 'planet4-child-theme-switzerland' ),
+		'all_items'             => __( 'All Magazine Issues', 'planet4-child-theme-switzerland' ),
+		'edit_item'             => __( 'Edit Magazine Issue', 'planet4-child-theme-switzerland' ),
+		'update_item'           => __( 'Update Magazine Issue', 'planet4-child-theme-switzerland' ),
+		'add_new_item'          => __( 'Add New Magazine Issue', 'planet4-child-theme-switzerland' ),
+		'new_item'              => __( 'New Magazine Issue', 'planet4-child-theme-switzerland' ),
+		'menu_name'             => __( 'Magazine Issues', 'planet4-child-theme-switzerland' ),
+		'featured_image'        => __( 'Title Image', 'planet4-child-theme-switzerland' ),
+		'set_featured_image'    => __( 'Set title image', 'planet4-child-theme-switzerland' ),
+		'remove_featured_image' => __( 'Remove title image', 'planet4-child-theme-switzerland' ),
+		'use_featured_image'    => __( 'Use as title image', 'planet4-child-theme-switzerland' ),
+	];
+	$args   = [
+		'labels'       => $labels,
+		'public'       => true,
+		'show_in_menu' => 'edit.php?post_type=gpch_magazinearticle',
+		'supports'     => [ 'title', 'editor', 'thumbnail', 'revisions', 'custom-fields' ],
+		'rewrite'      => [ 'slug' => 'magazine-issue' ],
+		'show_in_rest' => true,
+	];
+	register_post_type( 'gpch_magazine_issue', $args );
+}
+
+add_action( 'init', 'gpch_register_post_type_magazine_issue' );
+
+
+/**
+ * Create custom fields for Magazine Issues using ACF.
+ */
+function gpch_magazine_issue_create_custom_fields() {
+	if ( function_exists( 'acf_add_local_field_group' ) ) {
+		acf_add_local_field_group(
+			array(
+				'key'      => 'group_gpch_magazine_issue',
+				'title'    => 'Issue Details',
+				'fields'   => array(
+					array(
+						'key'          => 'field_gpch_magazine_issue_title',
+						'label'        => 'Title',
+						'name'         => 'issue_title',
+						'type'         => 'text',
+						'instructions' => '',
+						'required'     => 0,
+					),
+				),
+				'location' => array(
+					array(
+						array(
+							'param'    => 'post_type',
+							'operator' => '==',
+							'value'    => 'gpch_magazine_issue',
+						),
+					),
+				),
+				'position' => 'side',
+				'active'   => true,
+			)
+		);
+	}
+}
+
+add_action( 'init', 'gpch_magazine_issue_create_custom_fields' );
+
+/**
+ * Get the issue's featured image for magazine templates.
+ *
+ * @param int $issue_id The magazine issue ID.
+ * @return array|null
+ */
+function gpch_magazine_issue_title_image( $issue_id ) {
+	$image_id = get_post_thumbnail_id( $issue_id );
+	$url      = $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : false;
+
+	if ( ! $url ) {
+		return null;
+	}
+
+	return array(
+		'url' => $url,
+		'alt' => get_post_meta( $image_id, '_wp_attachment_image_alt', true ),
+	);
+}
+
+
+/**
+ * Add a custom template for the Issue overview page.
+ *
+ * @param string $template_path The path to the archive template.
+ *
+ * @return mixed|string
+ */
+function gpch_include_gpchmagazineissue_archive_template( $template_path ) {
+	if ( is_singular( 'gpch_magazine_issue' ) ) {
+		$template_path = get_stylesheet_directory() . '/includes/post-templates/gpch-magazine-issue-archive.php';
+	}
+
+	return $template_path;
+}
+
+add_filter( 'template_include', 'gpch_include_gpchmagazineissue_archive_template', 1 );
 
 /**
  * Map GPCH custom post types to the master theme's Timber Post class,
@@ -316,6 +426,18 @@ function gpch_magazinearticle_create_custom_fields() {
 				'title'    => 'Issue Overview Layout',
 				'fields'   => array(
 					array(
+						'key'           => 'field_gpch_magazinearticle_issue',
+						'label'         => 'Magazine Issue',
+						'name'          => 'magazine_issue',
+						'type'          => 'post_object',
+						'post_type'     => array( 'gpch_magazine_issue' ),
+						'required'      => 0,
+						'allow_null'    => 1,
+						'multiple'      => 0,
+						'return_format' => 'id',
+						'ui'            => 1,
+					),
+					array(
 						'key'           => 'field_gpch_magazinearticle_layout_size',
 						'label'         => 'Layout Size',
 						'name'          => 'magazine_layout_size',
@@ -360,6 +482,20 @@ function gpch_magazinearticle_create_custom_fields() {
 }
 
 add_action( 'init', 'gpch_magazinearticle_create_custom_fields' );
+
+/**
+ * Include unpublished issues in the article's issue selector.
+ *
+ * @param array $args The post object query arguments.
+ * @return array
+ */
+function gpch_magazinearticle_issue_selector_query( $args ) {
+	$args['post_status'] = array( 'publish', 'draft', 'pending', 'future', 'private' );
+	$args['perm']        = 'editable';
+	return $args;
+}
+
+add_filter( 'acf/fields/post_object/query/name=magazine_issue', 'gpch_magazinearticle_issue_selector_query' );
 
 
 /**
