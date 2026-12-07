@@ -22,9 +22,12 @@
 	</div>
 
 	<div class="container">
+		{% if issue_preview_incomplete %}
+			<p role="status">{{ __('Some articles are not available in this preview.', 'planet4-child-theme-switzerland') }}</p>
+		{% endif %}
 		<div class="magazine-issue-grid">
 			{% for article in articles %}
-				<a href="{{ article.link }}" class="magazine-grid-item magazine-grid-item--{{ article.layout_size }}"
+				<a href="{{ (article.issue_preview_url|default(article.link))|e('html_attr') }}" class="magazine-grid-item magazine-grid-item--{{ article.layout_size }}"
 					{% if article.thumbnail.src is defined %}
 						style="background-image: url('{{ article.thumbnail.src('large') }}')"
 					{% endif %}>

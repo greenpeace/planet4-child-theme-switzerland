@@ -10,8 +10,15 @@
 
 use Timber\Timber;
 
-$context = Timber::context();
 $issue = get_queried_object();
+$is_draft_preview = is_preview() && $issue->post_status === 'draft' && current_user_can('edit_post', $issue->ID);
+if ($is_draft_preview) {
+	// Don't cache draft previews
+	nocache_headers();
+	header('Cache-Control: no-store, private, max-age=0, must-revalidate');
+}
+$context = Timber::context();
+$context['issue_preview_incomplete'] = false;
 
 $context['issue'] = array(
 	'name' => $issue->post_title,
@@ -22,12 +29,31 @@ $context['issue'] = array(
 
 $timber_posts = Timber::get_posts(array(
 	'post_type' => 'gpch_magazinearticle',
-	'post_status' => 'publish',
+	'post_status' => $is_draft_preview ? array('publish', 'draft', 'pending', 'future', 'private') : 'publish',
 	'posts_per_page' => -1,
 	'meta_key' => 'magazine_issue',
 	'meta_value' => $issue->ID,
 ));
 $articles = iterator_to_array($timber_posts, false);
+if ($is_draft_preview) {
+	$articles = array_values(array_filter($articles, function ($article) use (&$context) {
+		$status = get_post_status($article->ID);
+		if ($status === 'publish') {
+			return true;
+		}
+		if (in_array($status, array('draft', 'pending', 'future', 'private'), true)
+			&& current_user_can('edit_post', $article->ID)
+			&& ($status !== 'private' || current_user_can('read_post', $article->ID))) {
+			$article->issue_preview_url = get_preview_post_link($article->ID);
+			if ($article->issue_preview_url) {
+				return true;
+			}
+		}
+		// If we reach this point, the article is not available for preview
+		$context['issue_preview_incomplete'] = true;
+		return false;
+	}));
+}
 usort($articles, function ($first, $second) {
 	$first_position = (int) get_post_meta($first->ID, 'magazine_article_position', true);
 	$second_position = (int) get_post_meta($second->ID, 'magazine_article_position', true);
