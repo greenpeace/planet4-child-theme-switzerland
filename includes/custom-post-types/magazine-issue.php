@@ -26,7 +26,7 @@ function gpch_register_post_type_magazine_issue() {
 		'public'       => true,
 		'show_in_menu' => 'edit.php?post_type=gpch_magazinearticle',
 		'supports'     => [ 'title', 'editor', 'thumbnail', 'revisions', 'custom-fields' ],
-		'rewrite'      => [ 'slug' => 'magazine-issue' ],
+		'rewrite'      => [ 'slug' => 'magazin-ausgabe' ],
 		'show_in_rest' => true,
 	];
 	register_post_type( 'gpch_magazine_issue', $args );
