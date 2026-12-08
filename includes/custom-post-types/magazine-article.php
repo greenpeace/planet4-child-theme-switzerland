@@ -137,6 +137,85 @@ function gpch_magazinearticle_list_column_content( $column, $post_id ) {
 }
 
 /**
+ * Add an issue filter to the magazine article list.
+ *
+ * @param string $post_type The current post type.
+ * @param string $which     The position of the filter controls.
+ * @return void
+ */
+function gpch_magazinearticle_issue_filter( $post_type, $which ) {
+	if ( 'gpch_magazinearticle' !== $post_type || 'top' !== $which ) {
+		return;
+	}
+
+	$selected_issue = filter_input( INPUT_GET, 'gpch_magazine_issue_filter', FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) );
+	$issues         = get_posts(
+		array(
+			'post_type'        => 'gpch_magazine_issue',
+			'post_status'      => array( 'publish', 'draft', 'pending', 'future', 'private' ),
+			'posts_per_page'   => -1,
+			'orderby'          => 'title',
+			'order'            => 'ASC',
+			'suppress_filters' => false,
+		)
+	);
+
+	echo '<label class="screen-reader-text" for="gpch-magazine-issue-filter">' . esc_html__( 'Magazine Issue', 'planet4-child-theme-switzerland' ) . '</label>';
+	echo '<select name="gpch_magazine_issue_filter" id="gpch-magazine-issue-filter">';
+	echo '<option value="">' . esc_html__( 'All Magazine Issues', 'planet4-child-theme-switzerland' ) . '</option>';
+	foreach ( $issues as $issue ) {
+		if ( ! current_user_can( 'read_post', $issue->ID ) ) {
+			continue;
+		}
+		printf(
+			'<option value="%1$s"%2$s>%3$s</option>',
+			esc_attr( $issue->ID ),
+			selected( $selected_issue, $issue->ID, false ),
+			esc_html( get_the_title( $issue ) )
+		);
+	}
+	echo '</select>';
+}
+
+/**
+ * Filter the magazine article list by its assigned issue.
+ *
+ * @param WP_Query $query The current query.
+ * @return void
+ */
+function gpch_magazinearticle_filter_by_issue( $query ) {
+	global $pagenow;
+	if ( ! is_admin() || 'edit.php' !== $pagenow || ! $query->is_main_query() || 'gpch_magazinearticle' !== $query->get( 'post_type' ) ) {
+		return;
+	}
+
+	$issue_id = filter_input( INPUT_GET, 'gpch_magazine_issue_filter', FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) );
+	if ( ! $issue_id ) {
+		return;
+	}
+	$issue = get_post( $issue_id );
+	if ( ! $issue || 'gpch_magazine_issue' !== $issue->post_type || ! current_user_can( 'read_post', $issue_id ) ) {
+		$issue_id = -1;
+	}
+
+	$issue_query = array(
+		'key'   => 'magazine_issue',
+		'value' => $issue_id,
+	);
+	$meta_query  = $query->get( 'meta_query' );
+	$query->set(
+		'meta_query',
+		! empty( $meta_query ) && is_array( $meta_query )
+			? array(
+				'relation' => 'AND',
+				$meta_query,
+				$issue_query,
+			)
+			: array( $issue_query )
+	);
+}
+
+/**
  * Prevent publishing a Magazine Article without a title image (classic editor / quick edit / bulk edit).
  *
  * @param array $data    An array of slashed post data.

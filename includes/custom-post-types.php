@@ -21,6 +21,8 @@ add_action( 'init', 'gpch_magazinearticle_create_custom_fields' );
 add_filter( 'acf/fields/post_object/query/name=magazine_issue', 'gpch_magazinearticle_issue_selector_query' );
 add_filter( 'manage_gpch_magazinearticle_posts_columns', 'gpch_magazinearticle_list_columns' );
 add_action( 'manage_gpch_magazinearticle_posts_custom_column', 'gpch_magazinearticle_list_column_content', 10, 2 );
+add_action( 'restrict_manage_posts', 'gpch_magazinearticle_issue_filter', 10, 2 );
+add_action( 'pre_get_posts', 'gpch_magazinearticle_filter_by_issue' );
 
 
 // GPCH Magazine Issue
