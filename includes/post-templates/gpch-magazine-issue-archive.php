@@ -80,4 +80,4 @@ $context['articles'] = array_map(
 	$articles
 );
 
-Timber::render('taxonomy-gpch_magazine_issue.twig', $context);
+Timber::render('single-gpch_magazine_issue.twig', $context);
