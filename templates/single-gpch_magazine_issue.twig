@@ -10,21 +10,27 @@
 			</figure>
 		{% endif %}
 
-		<div class="magazine-title">{{ __('Greenpeace Magazin', 'planet4-child-theme-switzerland') }} {{ issue.name }}</div>
-
+		<div class="magazine-title">{{ __('Greenpeace Magazin', 'planet4-child-theme-switzerland') }} {{ issue.issue_number }}</div>
+		
 		<h1 class="page-header-title">{{ issue.title|default(issue.name) }}</h1>
 
 		<ul class="magazine-issue-meta">
 			<li class="name">
-				<span class="title">{{ __('Issue', 'planet4-child-theme-switzerland' ) }}:</span> {{ issue.name }}
+				<span class="title">{{ __('Issue', 'planet4-child-theme-switzerland' ) }}:</span> {{ issue.issue_number }}
+				{% if issue.pdf_url %}
+					(<a href="{{ issue.pdf_url|e('html_attr') }}" target="_blank" rel="noopener">{{ __('Download PDF', 'planet4-child-theme-switzerland') }}</a>)
+				{% endif %}
 			</li>
 		</ul>
 	</div>
 
 	<div class="container">
+		{% if issue_preview_incomplete %}
+			<p role="status">{{ __('Some articles are not available in this preview.', 'planet4-child-theme-switzerland') }}</p>
+		{% endif %}
 		<div class="magazine-issue-grid">
 			{% for article in articles %}
-				<a href="{{ article.link }}" class="magazine-grid-item magazine-grid-item--{{ article.layout_size }}"
+				<a href="{{ (article.issue_preview_url|default(article.link))|e('html_attr') }}" class="magazine-grid-item magazine-grid-item--{{ article.layout_size }}"
 					{% if article.thumbnail.src is defined %}
 						style="background-image: url('{{ article.thumbnail.src('large') }}')"
 					{% endif %}>
@@ -34,6 +40,10 @@
 						{% endfor %}
 					</span>
 					<span class="magazine-grid-item-title">{{ article.title|raw }}</span>
+					<svg class="magazine-grid-item-arrow" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+						<circle cx="14" cy="14" r="13" />
+						<path d="M7 14h13m-5-5 5 5-5 5" />
+					</svg>
 				</a>
 			{% endfor %}
 		</div>

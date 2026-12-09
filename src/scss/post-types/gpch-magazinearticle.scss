@@ -1,4 +1,4 @@
-.tax-gpch_magazine_issue {
+.single-gpch_magazine_issue {
 	.magazine-issue-header {
 		position: relative;
 		text-align: center;
@@ -48,6 +48,7 @@
 			position: absolute;
 			inset: 0 12px;
 			z-index: 10;
+			pointer-events: none;
 			background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0) 100%);
 		}
 	}
@@ -71,15 +72,27 @@
 		background-position: center;
 		overflow: hidden;
 		text-decoration: none;
-		transition: transform 0.3s ease, box-shadow 0.2s ease;
+		border-radius: 4px;
+		transition: transform 0.5s ease, box-shadow 0.2s ease;
 
-		&:hover {
+		&:hover,
+		&:focus-visible {
 			transform: scale(1.01);
 			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 			z-index: 1;
 
 			.magazine-grid-item-title {
 				margin-bottom: 4px;
+			}
+
+			&::after {
+				opacity: 1;
+			}
+
+			.magazine-grid-item-arrow {
+				max-height: 28px;
+				margin-bottom: 32px;
+				opacity: 1;
 			}
 		}
 
@@ -90,13 +103,25 @@
 			background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 60%);
 		}
 
+		/* Inset border for hover effect */
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 20px;
+			border: 2px solid #fff;
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.5s ease;
+		}
+
 		&-title {
 			position: relative;
+			z-index: 1;
 			display: inline-block;
 			width: 100%;
 			color: #fff;
 			font-size: 24px;
-			line-height: 28px;
+			line-height: 1.2;
 			font-weight: var(--font-weight-bold);
 			text-align: center;
 			padding: 16px;
@@ -105,6 +130,7 @@
 
 		&-sections {
 			position: relative;
+			z-index: 1;
 			display: flex;
 			justify-content: center;
 			flex-wrap: wrap;
@@ -127,6 +153,22 @@
 			overflow-wrap: anywhere;
 		}
 
+		&-arrow {
+			position: relative;
+			z-index: 1;
+			align-self: center;
+			flex-shrink: 0;
+			width: 28px;
+			max-height: 0;
+			fill: none;
+			stroke: #21cd1d;
+			stroke-width: 1.5;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+			opacity: 0;
+			transition: max-height 0.3s ease, margin-bottom 0.3s ease, opacity 0.3s ease;
+		}
+
 		&--1x2 {
 			grid-row: span 2;
 		}
@@ -138,8 +180,17 @@
 	}
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.single-gpch_magazine_issue .magazine-grid-item {
+		&::after,
+		&-arrow {
+			transition: none;
+		}
+	}
+}
+
 @media (max-width: 991px) {
-	.tax-gpch_magazine_issue {
+	.single-gpch_magazine_issue {
 		.magazine-issue-header {
 			.magazine-title {
 				font-size: 2rem;
@@ -156,6 +207,27 @@
 
 		.magazine-grid-item--2x2 {
 			grid-column: span 2;
+		}
+
+
+		.magazine-grid-item {
+			&-title {
+				font-size: 20px;
+			}
+		}
+	}
+}
+
+@media (max-width: 768px) {
+	.single-gpch_magazine_issue {
+		.magazine-grid-item {
+			&-title {
+				font-size: 18px;
+			}
+
+			&-section {
+				font-size: 0.75rem;
+			}
 		}
 	}
 }

@@ -48,28 +48,6 @@
 					<address class="single-post-author">{{ post.author.name }}</address>
 				{% endif %}
 				</div>
-
-				{% if post.thumbnail.src is defined %}
-					<figure class="header-image wp-block-image">
-						<img src="{{ post.thumbnail.src('large') }}" class="post-header-image"
-									alt="{{ post.title }}" srcset="{{ function( 'wp_get_attachment_image_srcset', post.thumbnail.id, 'large' )  }}" sizes="{{ function( 'wp_get_attachment_image_sizes', post.thumbnail.id, 'large' )  }}"/>
-						{% if post.thumbnail.post_content != '' or post.thumbnail.image_meta.credit != '' or post.thumbnail._credit_text != ''  %}
-							<figcaption>
-								{{ post.thumbnail.post_content }}
-
-								{% if post.thumbnail._credit_text is defined and post.thumbnail._credit_text != '' %}
-									{% if '©' in post.thumbnail._credit_text %}
-										{{ post.thumbnail._credit_text }}
-									{% else %}
-										© {{ post.thumbnail._credit_text }}
-									{% endif %}
-								{% else %}
-									{{ post.thumbnail.image_meta.credit }}
-								{% endif %}
-							</figcaption>
-						{% endif %}
-						</figure>
-				{% endif %}
 			</header>
 		</div>
 
