@@ -22,7 +22,7 @@ function gpch_register_taxonomy_magazine_section() {
 		'menu_name'         => __( 'Magazine Sections (Rubriken)', 'planet4-child-theme-switzerland' ),
 	];
 	$args   = [
-		'hierarchical'      => true,
+		'hierarchical'      => false,
 		'labels'            => $labels,
 		'show_ui'           => true,
 		'show_admin_column' => true,
