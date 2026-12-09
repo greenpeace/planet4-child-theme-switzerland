@@ -123,6 +123,28 @@ const HeaderImageSetting = () => {
 
 registerPlugin( 'gpch-header-image-settings', { render: HeaderImageSetting } );
 
+// Show a warning when publishing a magazine issue
+const MagazineIssuePublishWarning = () => {
+	const status = useSelect( select => select( 'core/editor' ).getCurrentPost()?.status, [] );
+	if ( 'gpch_magazine_issue' !== gpchUserData.post_type || 'publish' === status ) {
+		return null;
+	}
+
+	const message = __(
+		'When this issue is published, its draft, pending and scheduled articles will also be published. Private articles will remain private.',
+		'planet4-child-theme-switzerland'
+	);
+	const { PluginPrePublishPanel, PluginPostStatusInfo } = wp.editor;
+	return wp.element.createElement(
+		wp.element.Fragment,
+		null,
+		wp.element.createElement( PluginPrePublishPanel, null, wp.element.createElement( 'p', null, message ) ),
+		wp.element.createElement( PluginPostStatusInfo, null, wp.element.createElement( 'p', null, message ) )
+	);
+};
+
+registerPlugin( 'gpch-magazine-issue-publish-warning', { render: MagazineIssuePublishWarning } );
+
 // Remove AJAX toggle default introduced by planet4-plugin-gutenberg-block that causes issues
 const addGravityFormsBlockFilter = () => {
 	const setAJAXToggleDefaultTrue = ( settings, name ) => {
