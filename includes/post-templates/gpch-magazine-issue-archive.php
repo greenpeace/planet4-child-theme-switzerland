@@ -20,8 +20,12 @@ if ($is_draft_preview) {
 $context = Timber::context();
 $context['issue_preview_incomplete'] = false;
 
+$issue_pdf = get_field('issue_pdf', $issue->ID);
+
 $context['issue'] = array(
 	'name' => $issue->post_title,
+	'issue_number' => get_field('issue_number', $issue->ID),
+	'pdf_url' => is_array($issue_pdf) && !empty($issue_pdf['url']) ? $issue_pdf['url'] : null,
 	'title' => get_field('issue_title', $issue->ID),
 	'title_image' => gpch_magazine_issue_title_image($issue->ID),
 	'publication_date' => get_the_date('Y-m-d', $issue),

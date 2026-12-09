@@ -312,11 +312,22 @@ function gpch_magazine_issue_create_custom_fields() {
 				'fields'   => array(
 					array(
 						'key'          => 'field_gpch_magazine_issue_title',
-						'label'        => 'Title',
-						'name'         => 'issue_title',
+						'label'        => 'Magazine Number',
+						'name'         => 'issue_number',
 						'type'         => 'text',
 						'instructions' => '',
 						'required'     => 0,
+					),
+					array(
+						'key'           => 'field_gpch_magazine_issue_pdf',
+						'label'         => 'PDF',
+						'name'          => 'issue_pdf',
+						'type'          => 'file',
+						'instructions'  => 'Upload the PDF version of this issue.',
+						'required'      => 0,
+						'return_format' => 'array',
+						'library'       => 'all',
+						'mime_types'    => 'pdf',
 					),
 				),
 				'location' => array(

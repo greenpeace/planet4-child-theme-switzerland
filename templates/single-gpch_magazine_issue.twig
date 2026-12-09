@@ -10,13 +10,16 @@
 			</figure>
 		{% endif %}
 
-		<div class="magazine-title">{{ __('Greenpeace Magazin', 'planet4-child-theme-switzerland') }} {{ issue.name }}</div>
-
+		<div class="magazine-title">{{ __('Greenpeace Magazin', 'planet4-child-theme-switzerland') }} {{ issue.issue_number }}</div>
+		
 		<h1 class="page-header-title">{{ issue.title|default(issue.name) }}</h1>
 
 		<ul class="magazine-issue-meta">
 			<li class="name">
-				<span class="title">{{ __('Issue', 'planet4-child-theme-switzerland' ) }}:</span> {{ issue.name }}
+				<span class="title">{{ __('Issue', 'planet4-child-theme-switzerland' ) }}:</span> {{ issue.issue_number }}
+				{% if issue.pdf_url %}
+					(<a href="{{ issue.pdf_url|e('html_attr') }}" target="_blank" rel="noopener">{{ __('Download PDF', 'planet4-child-theme-switzerland') }}</a>)
+				{% endif %}
 			</li>
 		</ul>
 	</div>
