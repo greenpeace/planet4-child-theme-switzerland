@@ -15,7 +15,7 @@ ul.is-style-accent-info {
 		color: var(--color-text-heading);
 	}
 
-	& > li::before {
+	> li::before {
 		content: "\261b";
 		display: inline-block;
 		width: 16px;

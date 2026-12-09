@@ -22,6 +22,14 @@ input[autocomplete="family-name"] + div.charleft {
 	display: none;
 }
 
+// Fix for disappearing text in buttons with spinner
+.gform_wrapper.gravity-theme button.gform-button.gform-has-spinner,
+.gform_wrapper.gravity-theme button.gform-theme-button.gform-has-spinner,
+.gform_wrapper.gravity-theme button.gform_button.gform-has-spinner {
+	color: var(--color-text-button--cta);
+	padding: 12px 28px 12px 44px !important;
+}
+
 /* Styles for multistep forms */
 .gform_wrapper.gravity-theme {
 	padding: 2rem 1rem;
@@ -77,7 +85,7 @@ input[autocomplete="family-name"] + div.charleft {
 	&:has(> input[type="checkbox"]) {
 		position: relative;
 
-		& > input[type="checkbox"] {
+		> input[type="checkbox"] {
 			position: absolute;
 			pointer-events: none;
 			width: 20px;
@@ -86,8 +94,8 @@ input[autocomplete="family-name"] + div.charleft {
 			transform: translateY(-50%);
 			opacity: 0;
 
-			& ~ label,
-			& ~ .custom-control-description {
+			~ label,
+			~ .custom-control-description {
 				padding-inline-start: 36px;
 				font-family: var(--font-family-tertiary);
 				cursor: pointer;
@@ -117,8 +125,8 @@ input[autocomplete="family-name"] + div.charleft {
 			border-color: var(--grey-900);
 		}
 
-		& ~ .custom-control-description,
-		& ~ label {
+		~ .custom-control-description,
+		~ label {
 			_-- {
 				font-size: 1rem;
 				line-height: 1.25;

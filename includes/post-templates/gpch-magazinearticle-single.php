@@ -44,16 +44,15 @@ $context['page_date'] = explode('+', get_the_date('c', $timber_post->ID))[0];
 $context['old_posts_archive_notice'] = $timber_post->get_old_posts_archive_notice();
 $context['archive_link'] = get_post_type_archive_link( 'gpch_magazinearticle' );
 
-// Issue: only the first assigned term is used (only one Issue should be selected per article).
-$issue_terms = get_the_terms($timber_post, 'gpch_magazine_issue');
-$issue_term = is_array($issue_terms) ? reset($issue_terms) : null;
-$context['issue'] = $issue_term ? array(
-	'name' => $issue_term->name,
-	'link' => get_term_link($issue_term),
-	'title' => get_field('issue_title', 'term_' . $issue_term->term_id),
-	'title_image' => get_field('issue_title_image', 'term_' . $issue_term->term_id),
-	'publication_date' => get_field('issue_publication_date', 'term_' . $issue_term->term_id),
-	'introduction' => get_field('issue_introduction', 'term_' . $issue_term->term_id),
+$issue_id = get_field('magazine_issue', $timber_post->ID);
+$issue = $issue_id ? get_post($issue_id) : null;
+$context['issue'] = $issue && $issue->post_type === 'gpch_magazine_issue' && $issue->post_status === 'publish' ? array(
+	'name' => $issue->post_title,
+	'link' => get_permalink($issue->ID),
+	'title' => get_field('issue_title', $issue->ID),
+	'title_image' => gpch_magazine_issue_title_image($issue->ID),
+	'publication_date' => get_the_date('Y-m-d', $issue),
+	'introduction' => get_field('issue_introduction', $issue->ID),
 ) : null;
 
 // Section (Rubrik): only the first assigned term is used (only one Section should be selected per article).

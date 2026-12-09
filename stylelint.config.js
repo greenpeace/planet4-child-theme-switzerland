@@ -1,5 +1,7 @@
 module.exports = {
-	extends: '@wordpress/stylelint-config/stylistic',
+	extends: require.resolve( '@wordpress/stylelint-config/scss-stylistic', {
+        paths: [ require.resolve( '@wordpress/scripts/package.json' ) ],
+    } ),
 	rules: {
 		'comment-empty-line-before': [ 'always', { except: [ 'first-nested' ] } ],
 		'selector-id-pattern': null,
