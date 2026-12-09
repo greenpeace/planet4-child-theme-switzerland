@@ -11,7 +11,7 @@
 use Timber\Timber;
 
 $issue = get_queried_object();
-$is_draft_preview = is_preview() && $issue->post_status === 'draft' && current_user_can('edit_post', $issue->ID);
+$is_draft_preview = is_preview() && in_array($issue->post_status, array('draft', 'pending', 'future'), true) && current_user_can('edit_post', $issue->ID);
 if ($is_draft_preview) {
 	// Don't cache draft previews
 	nocache_headers();
