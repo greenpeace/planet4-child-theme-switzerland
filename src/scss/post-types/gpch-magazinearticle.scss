@@ -53,6 +53,13 @@
 		}
 	}
 
+	.magazine-issue-excerpt {
+		margin: 4em 0 2em 0;
+		font-size: var(--gpch-font-size--large);
+		line-height: 1.5;
+		text-align: center;
+	}
+
 	.magazine-issue-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
