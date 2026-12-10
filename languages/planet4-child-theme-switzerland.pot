@@ -14,6 +14,81 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: planet4-child-theme-switzerland\n"
 
+#: includes/custom-post-types/call-to-action.php:13
+msgctxt "Post Type General Name"
+msgid "Calls to Action"
+msgstr ""
+
+#: includes/custom-post-types/call-to-action.php:14
+msgctxt "Post Type Singular Name"
+msgid "Call to Action"
+msgstr ""
+
+#: includes/custom-post-types/call-to-action.php:15
+#: includes/custom-post-types/magazine-issue-ctas.php:70
+msgid "Calls to Action"
+msgstr ""
+
+#: includes/custom-post-types/call-to-action.php:16
+msgid "All Calls to Action"
+msgstr ""
+
+#: includes/custom-post-types/call-to-action.php:17
+msgid "Add New Call to Action"
+msgstr ""
+
+#: includes/custom-post-types/call-to-action.php:18
+msgid "Edit Call to Action"
+msgstr ""
+
+#: includes/custom-post-types/call-to-action.php:19
+msgid "New Call to Action"
+msgstr ""
+
+#: includes/custom-post-types/call-to-action.php:20
+msgid "Search Calls to Action"
+msgstr ""
+
+#: includes/custom-post-types/call-to-action.php:49
+msgid "Call to Action Details"
+msgstr ""
+
+#: includes/custom-post-types/call-to-action.php:53
+msgid "Destination"
+msgstr ""
+
+#: includes/custom-post-types/call-to-action.php:61
+msgid "Action Text"
+msgstr ""
+
+#: includes/custom-post-types/magazine-issue-ctas.php:105
+msgid "Call to Action"
+msgstr ""
+
+#: includes/custom-post-types/magazine-issue-ctas.php:106
+msgid "Select a Call to Action"
+msgstr ""
+
+#: includes/custom-post-types/magazine-issue-ctas.php:111
+msgid "Unavailable Call to Action"
+msgstr ""
+
+#: includes/custom-post-types/magazine-issue-ctas.php:115
+msgid "Position"
+msgstr ""
+
+#: includes/custom-post-types/magazine-issue-ctas.php:148
+msgid "(no title)"
+msgstr ""
+
+#: includes/custom-post-types/magazine-issue-ctas.php:157
+msgid "Only published Calls to Action appear in the issue. Lower positions appear first."
+msgstr ""
+
+#: includes/custom-post-types/magazine-issue-ctas.php:169
+msgid "Add Call to Action"
+msgstr ""
+
 #. Theme Name of the theme
 #: style.css
 msgid "Greenpeace Planet 4 Child Theme Switzerland"
@@ -756,6 +831,7 @@ msgstr ""
 
 #: build/blocks/food-quiz/index.js:1
 #: build/blocks/year-end-campaign-2026/index.js:1
+#: includes/custom-post-types/magazine-issue-ctas.php:118
 #: src/blocks/food-quiz/edit.js:192
 #: src/blocks/food-quiz/edit.js:245
 #: src/blocks/year-end-campaign-2026/edit.js:217
