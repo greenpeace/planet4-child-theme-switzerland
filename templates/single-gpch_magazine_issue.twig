@@ -18,7 +18,7 @@
 			<li class="name">
 				<span class="title">{{ __('Issue', 'planet4-child-theme-switzerland' ) }}:</span> {{ issue.issue_number }}
 				{% if issue.pdf_url %}
-					(<a href="{{ issue.pdf_url|e('html_attr') }}" target="_blank" rel="noopener">{{ __('Download PDF', 'planet4-child-theme-switzerland') }}</a>)
+					(<a href="{{ issue.pdf_url|e('html_attr') }}" target="_blank" rel="noopener" data-ga-category="Magazine" data-ga-action="Download PDF" data-ga-label="{{ issue.title|e('html_attr') }}">{{ __('Download PDF', 'planet4-child-theme-switzerland') }}</a>)
 				{% endif %}
 			</li>
 		</ul>
@@ -30,7 +30,7 @@
 		{% endif %}
 		<div class="magazine-issue-grid">
 			{% for article in articles %}
-				<a href="{{ (article.issue_preview_url|default(article.link))|e('html_attr') }}" class="magazine-grid-item magazine-grid-item--{{ article.layout_size }}"
+				<a href="{{ (article.issue_preview_url|default(article.link))|e('html_attr') }}" class="magazine-grid-item magazine-grid-item--{{ article.layout_size }}" data-ga-category="Magazine" data-ga-action="View Article" data-ga-label="{{ article.title|e('html_attr') }}"
 					{% if article.thumbnail.src is defined %}
 						style="background-image: url('{{ article.thumbnail.src('large') }}')"
 					{% endif %}>
