@@ -59,15 +59,20 @@ if ($is_draft_preview) {
 		return false;
 	}));
 }
+$articles = array_merge($articles, gpch_magazine_issue_cta_tiles($issue->ID));
 usort($articles, function ($first, $second) {
-	$first_position = (int) get_post_meta($first->ID, 'magazine_article_position', true);
-	$second_position = (int) get_post_meta($second->ID, 'magazine_article_position', true);
+	$first_position = get_post_type($first->ID) === 'gpch_cta' ? $first->issue_cta_position : (int) get_post_meta($first->ID, 'magazine_article_position', true);
+	$second_position = get_post_type($second->ID) === 'gpch_cta' ? $second->issue_cta_position : (int) get_post_meta($second->ID, 'magazine_article_position', true);
 	return ($first_position <=> $second_position)
 		?: strcmp(get_post_field('post_date', $second->ID), get_post_field('post_date', $first->ID))
 		?: ($second->ID <=> $first->ID);
 });
 $context['articles'] = array_map(
 	function ($timber_post) {
+		if (get_post_type($timber_post->ID) === 'gpch_cta') {
+			$timber_post->layout_size = '1x1';
+			return $timber_post;
+		}
 		$timber_post->layout_size = get_field('magazine_layout_size', $timber_post->ID) ?: '1x1';
 		$section_terms = get_the_terms($timber_post, 'gpch_magazine_section');
 		$timber_post->sections = is_array($section_terms) ? array_map(

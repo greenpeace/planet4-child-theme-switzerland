@@ -32,6 +32,15 @@
 		{% endif %}
 		<div class="magazine-issue-grid">
 			{% for article in articles %}
+				{% if article.post_type == 'gpch_cta' %}
+				<a href="{{ article.issue_cta_url|e('html_attr') }}" target="{{ article.issue_cta_target|e('html_attr') }}"{% if article.issue_cta_target == '_blank' %} rel="noopener noreferrer"{% endif %} class="magazine-grid-item magazine-grid-item--1x1 magazine-grid-item--cta" data-ga-category="Magazine" data-ga-action="Call to Action" data-ga-label="{{ article.title|e('html_attr') }}"
+					{% if article.thumbnail.src is defined %}
+						style="background-image: url('{{ article.thumbnail.src('large')|e('html_attr') }}')"
+					{% endif %}>
+					<span class="magazine-grid-item-title">{{ article.title|e }}</span>
+					<span class="magazine-grid-item-action">{{ article.issue_cta_action|e }}</span>
+				</a>
+				{% else %}
 				<a href="{{ (article.issue_preview_url|default(article.link))|e('html_attr') }}" class="magazine-grid-item magazine-grid-item--{{ article.layout_size }}" data-ga-category="Magazine" data-ga-action="View Article" data-ga-label="{{ article.title|e('html_attr') }}"
 					{% if article.thumbnail.src is defined %}
 						style="background-image: url('{{ article.thumbnail.src('large') }}')"
@@ -47,6 +56,7 @@
 						<path d="M7 14h13m-5-5 5 5-5 5" />
 					</svg>
 				</a>
+				{% endif %}
 			{% endfor %}
 		</div>
 	</div>
