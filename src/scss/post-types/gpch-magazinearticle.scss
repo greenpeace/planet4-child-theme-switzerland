@@ -27,6 +27,8 @@
 
 		.page-header-title {
 			position: absolute;
+			left: 50%;
+			transform: translateX(-50%);
 			bottom: 2rem;
 			background: #fff;
 			display: inline-block;
