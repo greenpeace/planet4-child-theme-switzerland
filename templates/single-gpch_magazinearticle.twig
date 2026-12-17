@@ -30,14 +30,7 @@
 
 					{% if ( section ) %}
 						<span class="tag-wrap-bullet" aria-hidden="true">&#8226;</span>
-						<a
-							class="tag-item tag-item--main section"
-							href="{{ section.link }}"
-							data-ga-category="Header"
-							data-ga-action="Section Tag"
-							data-ga-label="n/a">
-								{{ section.name }}
-						</a>
+						{{ section.name }}
 					{% endif %}
 				</nav>
 
