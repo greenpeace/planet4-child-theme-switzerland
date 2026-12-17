@@ -7,19 +7,15 @@
  */
 function gpch_register_post_type_magazine_issue() {
 	$labels = [
-		'name'                  => _x( 'Magazine Issues', 'Post Type General Name', 'planet4-child-theme-switzerland' ),
-		'singular_name'         => _x( 'Magazine Issue', 'Post Type Singular Name', 'planet4-child-theme-switzerland' ),
-		'search_items'          => __( 'Search Magazine Issues', 'planet4-child-theme-switzerland' ),
-		'all_items'             => __( 'All Magazine Issues', 'planet4-child-theme-switzerland' ),
-		'edit_item'             => __( 'Edit Magazine Issue', 'planet4-child-theme-switzerland' ),
-		'update_item'           => __( 'Update Magazine Issue', 'planet4-child-theme-switzerland' ),
-		'add_new_item'          => __( 'Add New Magazine Issue', 'planet4-child-theme-switzerland' ),
-		'new_item'              => __( 'New Magazine Issue', 'planet4-child-theme-switzerland' ),
-		'menu_name'             => __( 'Magazine Issues', 'planet4-child-theme-switzerland' ),
-		'featured_image'        => __( 'Title Image', 'planet4-child-theme-switzerland' ),
-		'set_featured_image'    => __( 'Set title image', 'planet4-child-theme-switzerland' ),
-		'remove_featured_image' => __( 'Remove title image', 'planet4-child-theme-switzerland' ),
-		'use_featured_image'    => __( 'Use as title image', 'planet4-child-theme-switzerland' ),
+		'name'          => _x( 'Magazine Issues', 'Post Type General Name', 'planet4-child-theme-switzerland' ),
+		'singular_name' => _x( 'Magazine Issue', 'Post Type Singular Name', 'planet4-child-theme-switzerland' ),
+		'search_items'  => __( 'Search Magazine Issues', 'planet4-child-theme-switzerland' ),
+		'all_items'     => __( 'All Magazine Issues', 'planet4-child-theme-switzerland' ),
+		'edit_item'     => __( 'Edit Magazine Issue', 'planet4-child-theme-switzerland' ),
+		'update_item'   => __( 'Update Magazine Issue', 'planet4-child-theme-switzerland' ),
+		'add_new_item'  => __( 'Add New Magazine Issue', 'planet4-child-theme-switzerland' ),
+		'new_item'      => __( 'New Magazine Issue', 'planet4-child-theme-switzerland' ),
+		'menu_name'     => __( 'Magazine Issues', 'planet4-child-theme-switzerland' ),
 	];
 	$args   = [
 		'labels'       => $labels,
@@ -319,6 +315,15 @@ function gpch_magazine_issue_create_custom_fields() {
 						'required'     => 0,
 					),
 					array(
+						'key'           => 'field_gpch_magazine_issue_title_image',
+						'label'         => 'Title Image',
+						'name'          => 'issue_title_image',
+						'type'          => 'image',
+						'required'      => 0,
+						'return_format' => 'id',
+						'library'       => 'all',
+					),
+					array(
 						'key'           => 'field_gpch_magazine_issue_pdf',
 						'label'         => 'PDF',
 						'name'          => 'issue_pdf',
@@ -348,13 +353,16 @@ function gpch_magazine_issue_create_custom_fields() {
 
 
 /**
- * Get the issue's featured image for magazine templates.
+ * Get the issue's title image for magazine templates.
  *
  * @param int $issue_id The magazine issue ID.
  * @return array|null
  */
 function gpch_magazine_issue_title_image( $issue_id ) {
-	$image_id = get_post_thumbnail_id( $issue_id );
+	$image_id = function_exists( 'get_field' ) ? get_field( 'issue_title_image', $issue_id ) : false;
+	if ( ! $image_id ) {
+		$image_id = get_post_thumbnail_id( $issue_id );
+	}
 	$url      = $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : false;
 
 	if ( ! $url ) {
