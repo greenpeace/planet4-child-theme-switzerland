@@ -25,7 +25,9 @@
 	</div>
 
 	<div class="container">
-		<p class="magazine-issue-excerpt">{{ issue.excerpt|raw }}</p>
+		{% if issue.excerpt is not empty %}
+			<p class="magazine-issue-excerpt">{{ issue.excerpt|raw }}</p>
+		{% endif %}
 
 		{% if issue_preview_incomplete %}
 			<p role="status">{{ __('Some articles are not available in this preview.', 'planet4-child-theme-switzerland') }}</p>
