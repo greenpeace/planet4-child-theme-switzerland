@@ -49,9 +49,7 @@ $context['post_categories'] = implode(', ', $timber_post->categories());
 $context['page_date'] = explode('+', get_the_date('c', $timber_post->ID))[0];
 $context['old_posts_archive_notice'] = $timber_post->get_old_posts_archive_notice();
 
-Context::set_og_meta_fields($context, $timber_post);
-Context::set_campaign_datalayer($context, $page_meta_data);
-Context::set_utm_params($context, $timber_post);
+gpch_set_post_metadata_context($context, $timber_post, $page_meta_data);
 Context::set_reading_time_datalayer($context, $timber_post);
 
 $context['filter_url'] = add_query_arg(

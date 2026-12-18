@@ -63,9 +63,7 @@ $context['section'] = $section_term ? array(
 	'link' => get_term_link($section_term),
 ) : null;
 
-Context::set_og_meta_fields($context, $timber_post);
-Context::set_campaign_datalayer($context, $page_meta_data);
-Context::set_utm_params($context, $timber_post);
+gpch_set_post_metadata_context($context, $timber_post, $page_meta_data);
 Context::set_reading_time_datalayer($context, $timber_post);
 
 $context['filter_url'] = add_query_arg(
