@@ -363,7 +363,7 @@ function gpch_magazine_issue_title_image( $issue_id ) {
 	if ( ! $image_id ) {
 		$image_id = get_post_thumbnail_id( $issue_id );
 	}
-	$url      = $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : false;
+	$url = $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : false;
 
 	if ( ! $url ) {
 		return null;

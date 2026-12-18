@@ -10,6 +10,7 @@
  */
 function gpch_timber_post_classmap( $classmap ) {
 	$classmap['gpch_magazinearticle'] = \P4\MasterTheme\Post::class;
+	$classmap['gpch_magazine_issue']  = \P4\MasterTheme\Post::class;
 	$classmap['gpch_event']           = \P4\MasterTheme\Post::class;
 
 	return $classmap;
