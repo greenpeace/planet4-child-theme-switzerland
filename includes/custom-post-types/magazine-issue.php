@@ -24,6 +24,9 @@ function gpch_register_post_type_magazine_issue() {
 		'supports'     => [ 'title', 'excerpt', 'editor', 'thumbnail', 'revisions', 'custom-fields' ],
 		'rewrite'      => [ 'slug' => 'magazin-ausgabe' ],
 		'show_in_rest' => true,
+		'template'     => array(
+			array( 'planet4-child-theme-switzerland/magazine-layout' ),
+		),
 	];
 	register_post_type( 'gpch_magazine_issue', $args );
 }

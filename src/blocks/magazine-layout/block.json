@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "planet4-child-theme-switzerland/magazine-layout",
+	"title": "Magazine Layout",
+	"category": "widgets",
+	"icon": "grid-view",
+	"description": "Arrange magazine articles and calls to action in a grid.",
+	"textdomain": "planet4-child-theme-switzerland",
+	"supports": { "html": false, "multiple": false },
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css"
+}
