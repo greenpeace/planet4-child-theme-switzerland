@@ -1,6 +1,20 @@
 <?php
 
 /**
+ * Populate shared post metadata and campaign context.
+ *
+ * @param array  $context Timber context.
+ * @param object $post Timber post.
+ * @param array  $page_meta_data Post metadata.
+ * @return void
+ */
+function gpch_set_post_metadata_context( &$context, $post, $page_meta_data ) {
+	\P4\MasterTheme\Context::set_og_meta_fields( $context, $post );
+	\P4\MasterTheme\Context::set_campaign_datalayer( $context, $page_meta_data );
+	\P4\MasterTheme\Context::set_utm_params( $context, $post );
+}
+
+/**
  * Checks if a post has an embed block of a defined provider
  *
  * @param string  $provider Provider name.
