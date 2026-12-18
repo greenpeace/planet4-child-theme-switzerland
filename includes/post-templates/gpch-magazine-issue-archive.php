@@ -90,4 +90,7 @@ $context['articles'] = array_map(
 	$articles
 );
 
+// Enqueue Google Tag Manager script and render the magazine issue template
+do_action('enqueue_google_tag_manager_script', $context);
+
 Timber::render('single-gpch_magazine_issue.twig', $context);
