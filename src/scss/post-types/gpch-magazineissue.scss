@@ -248,6 +248,10 @@
 			}
 		}
 
+		.magazine-issue-excerpt {
+			margin: 2em 0 2em 0;
+		}
+
 		.magazine-issue-grid {
 			grid-template-columns: repeat(2, 1fr);
 		}
@@ -267,6 +271,12 @@
 
 @media (max-width: 768px) {
 	:is(.single-gpch_magazine_issue, .editor-styles-wrapper) {
+		.magazine-issue-header {
+			.magazine-title {
+				font-size: 1.5rem;
+			}
+		}
+		
 		.magazine-grid-item {
 			&-title {
 				font-size: 18px;

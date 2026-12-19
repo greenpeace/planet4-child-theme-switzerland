@@ -1,3 +1,18 @@
 .single-gpch_magazine_issue .magazine-issue-grid.magazine-issue-grid {
 	grid-auto-flow: row;
 }
+
+@media (max-width: 768px) {
+	:is(.single-gpch_magazine_issue, .editor-styles-wrapper) .magazine-issue-grid.magazine-issue-grid {
+		grid-auto-flow: row dense;
+		grid-auto-rows: 1fr;
+
+		> :is(.magazine-grid-item, .magazine-tile-editor) {
+			width: 100%;
+			height: 100%;
+			min-width: 0;
+			min-height: 0;
+			aspect-ratio: 1 / 1.15;
+		}
+	}
+}
