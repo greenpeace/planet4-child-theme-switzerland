@@ -27,12 +27,15 @@ Make sure to use the configured code linters for PHP, JS, CSS and Markdown. See 
 
 ### Stylesheets
 
-Three stylesheets are generated using SCSS:
+The theme and editor stylesheets are generated using SCSS:
 
 ``` bash
 sass src/scss/style.scss style.css --style=compressed
 sass src/scss/editor-style.scss admin/css/editor-style.css --style=compressed
 ```
+
+Custom block styles live alongside their blocks in `src/blocks/` and are built
+with their scripts and block metadata using `npm run build`.
 
 ### Translations
 

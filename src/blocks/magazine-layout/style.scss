@@ -1,5 +1,19 @@
+:is(.single-gpch_magazine_issue, .editor-styles-wrapper) .magazine-issue-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	grid-auto-rows: 260px;
+	gap: 16px;
+	margin-bottom: 48px;
+}
+
 .single-gpch_magazine_issue .magazine-issue-grid.magazine-issue-grid {
 	grid-auto-flow: row;
+}
+
+@media (max-width: 991px) {
+	:is(.single-gpch_magazine_issue, .editor-styles-wrapper) .magazine-issue-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
 }
 
 @media (max-width: 768px) {

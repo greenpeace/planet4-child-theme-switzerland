@@ -15,5 +15,6 @@
 		"type": { "type": "string", "default": "article" },
 		"size": { "type": "string", "default": "1x1" }
 	},
-	"editorScript": "file:./index.js"
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
 }
