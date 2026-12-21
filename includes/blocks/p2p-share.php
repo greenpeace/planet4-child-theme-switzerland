@@ -4,6 +4,8 @@
  */
 
 require_once __DIR__ . '/p2p-share/SmsClient.php';
+require_once __DIR__ . '/p2p-share/ShareLinks.php';
+require_once __DIR__ . '/p2p-share/RestController.php';
 require_once __DIR__ . '/p2p-share/P2PShareBlock.php';
 
 /**
@@ -69,6 +71,9 @@ function gpch_p2p_register_legacy_block() {
 		'planet4-gpch-plugin-blocks/p2p-share',
 		[
 			'api_version'           => 2,
+			'title'                 => $new->title,
+			'category'              => $new->category,
+			'icon'                  => $new->icon,
 			'attributes'            => $new->attributes,
 			'editor_script_handles' => $new->editor_script_handles,
 			'style_handles'         => $new->style_handles,
@@ -96,6 +101,7 @@ function gpch_p2p_configure_scripts() {
 		'restNonce'      => wp_create_nonce( 'wp_rest' ),
 		'postID'         => get_the_ID(),
 		'registerLegacy' => $legacy && $legacy->render_callback === [ gpch_p2p_share(), 'dynamic_render_callback' ],
+		'attributes'     => $ours->attributes,
 	];
 	foreach ( array_merge( $ours->editor_script_handles, $ours->view_script_handles ) as $handle ) {
 		wp_localize_script( $handle, 'gpchP2PShare', $config );
