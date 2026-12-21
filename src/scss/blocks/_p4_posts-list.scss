@@ -136,6 +136,11 @@ body.single section.post-articles-block .posts-list.is-custom-layout-list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
+		.wp-block-post-featured-image a,
+		.wp-block-post-featured-image a img {
+			height: auto;
+		}
+
 		.posts-list-meta,
 		.wp-block-post-excerpt {
 			display: none;

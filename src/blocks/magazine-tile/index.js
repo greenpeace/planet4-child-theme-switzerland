@@ -7,6 +7,7 @@ import apiFetch from '@wordpress/api-fetch';
 import { __ } from '@wordpress/i18n';
 import metadata from './block.json';
 import { createChoicesCache } from './choices-cache';
+import './style.scss';
 
 const choicesCache = createChoicesCache( issueId => apiFetch( { path: `/gpch/v1/magazine-issues/${ issueId }/tiles` } ) );
 
