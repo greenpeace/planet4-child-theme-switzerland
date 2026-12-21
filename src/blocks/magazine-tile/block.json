@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "planet4-child-theme-switzerland/magazine-tile",
+	"title": "Magazine Tile",
+	"category": "widgets",
+	"icon": "format-image",
+	"description": "Display an article or call to action in a magazine layout.",
+	"textdomain": "planet4-child-theme-switzerland",
+	"parent": [ "planet4-child-theme-switzerland/magazine-layout" ],
+	"usesContext": [ "postId" ],
+	"supports": { "html": false },
+	"attributes": {
+		"postId": { "type": "number", "default": 0 },
+		"type": { "type": "string", "default": "article" },
+		"size": { "type": "string", "default": "1x1" }
+	},
+	"editorScript": "file:./index.js"
+}

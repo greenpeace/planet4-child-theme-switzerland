@@ -3,7 +3,6 @@
 require_once __DIR__ . '/custom-post-types/event.php';
 require_once __DIR__ . '/custom-post-types/magazine-article.php';
 require_once __DIR__ . '/custom-post-types/magazine-issue.php';
-require_once __DIR__ . '/custom-post-types/magazine-issue-ctas.php';
 require_once __DIR__ . '/custom-post-types/call-to-action.php';
 require_once __DIR__ . '/custom-post-types/common.php';
 
@@ -33,10 +32,6 @@ add_action( 'pre_get_posts', 'gpch_magazinearticle_filter_by_issue' );
 
 // GPCH Magazine Issue
 add_action( 'init', 'gpch_register_post_type_magazine_issue' );
-add_action( 'add_meta_boxes_gpch_magazine_issue', 'gpch_magazine_issue_add_cta_metabox' );
-add_filter( 'get_user_option_meta-box-order_gpch_magazine_issue', 'gpch_magazine_issue_cta_metabox_order' );
-add_action( 'admin_enqueue_scripts', 'gpch_magazine_issue_enqueue_cta_editor' );
-add_action( 'save_post_gpch_magazine_issue', 'gpch_magazine_issue_save_cta_placements' );
 add_filter( 'rest_pre_insert_gpch_magazine_issue', 'gpch_magazine_issue_validate_release_rest', 10, 2 );
 add_filter( 'wp_insert_post_data', 'gpch_magazine_issue_validate_release_data', 10, 2 );
 add_action( 'save_post_gpch_magazine_issue', 'gpch_magazine_issue_record_release_user', 10, 2 );

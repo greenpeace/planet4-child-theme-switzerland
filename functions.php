@@ -38,6 +38,9 @@ require_once 'includes/child-theme-options.php';
 // Custom Post Types: gpch_event
 require_once 'includes/custom-post-types.php';
 
+// Magazine tile block
+require_once 'includes/blocks/magazine-tile.php';
+
 // Roles, Usergroups & Capabilities
 require_once 'includes/user-roles.php';
 
