@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 2,
+	"name": "planet4-child-theme-switzerland/p2p-share",
+	"title": "P2P Share",
+	"category": "gpch",
+	"icon": "share",
+	"textdomain": "planet4-gpch-plugin-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

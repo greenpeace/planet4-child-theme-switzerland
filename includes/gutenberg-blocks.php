@@ -22,6 +22,7 @@ function gpch_blocks_allowlist( $allowed_blocks, $context ) {
 		'social-warfare/click-to-tweet',
 		'planet4-gpch-plugin-blocks/bs-bingo',
 		'planet4-gpch-plugin-blocks/p2p-share',
+		'planet4-child-theme-switzerland/p2p-share',
 		'planet4-gpch-plugin-blocks/form-entries',
 		'planet4-blocks/accordion',
 		'planet4-gpch-tamaro/tamaro-widget',
