@@ -155,6 +155,58 @@ return array(
 			)
 		)
 	),
+	'magazine-layout' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'planet4-child-theme-switzerland/magazine-layout',
+		'title' => 'Magazine Layout',
+		'category' => 'widgets',
+		'icon' => 'grid-view',
+		'description' => 'Arrange magazine articles and calls to action in a grid.',
+		'textdomain' => 'planet4-child-theme-switzerland',
+		'supports' => array(
+			'html' => false,
+			'multiple' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css'
+	),
+	'magazine-tile' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'planet4-child-theme-switzerland/magazine-tile',
+		'title' => 'Magazine Tile',
+		'category' => 'widgets',
+		'icon' => 'format-image',
+		'description' => 'Display an article or call to action in a magazine layout.',
+		'textdomain' => 'planet4-child-theme-switzerland',
+		'parent' => array(
+			'planet4-child-theme-switzerland/magazine-layout'
+		),
+		'usesContext' => array(
+			'postId'
+		),
+		'supports' => array(
+			'html' => false
+		),
+		'attributes' => array(
+			'postId' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'type' => array(
+				'type' => 'string',
+				'default' => 'article'
+			),
+			'size' => array(
+				'type' => 'string',
+				'default' => '1x1'
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css'
+	),
 	'year-end-campaign-2026' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
