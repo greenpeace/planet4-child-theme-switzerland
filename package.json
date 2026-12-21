@@ -26,6 +26,7 @@
 		"@wordpress/icons": "^21.2.1"
 	},
 	"peerDependencies": {
+		"@wordpress/api-fetch": "*",
 		"@wordpress/block-editor": "*",
 		"@wordpress/blocks": "*",
 		"@wordpress/components": "*",

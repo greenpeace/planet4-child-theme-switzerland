@@ -12,11 +12,10 @@ Please check the master theme code for more information.
 The theme registers four post types in [includes/custom-post-types.php](includes/custom-post-types.php). Their additional fields use Advanced Custom Fields (ACF).
 
 * **Event** (`gpch_event`): Events have dates, a start time and a place. An optional redirect URL sends visitors to another page instead of the event detail page.
-* **Magazine Article** (`gpch_magazinearticle`): Articles can be assigned to one issue and a Magazine Section. Set the tile size and position on the article; a title image is required for publication.
-* **Magazine Issue** (`gpch_magazine_issue`): An issue has a number, title image and optional PDF, and displays its articles and Calls to Action in a grid. Publishing an issue also publishes its linked draft, pending and scheduled articles after validation; private articles remain private.
-* **Call to Action** (`gpch_cta`): Reusable content with an internal or external destination, action text, excerpt and featured image. Select it on each issue and set its position alongside articles; it appears as a 1x1 tile. Calls to Action have no public detail page and must be published separately from issues.
+* **Magazine Article** (`gpch_magazinearticle`): Articles can be assigned to one issue and a Magazine Section. A title image is required for publication.
+* **Magazine Issue** (`gpch_magazine_issue`): An issue has a number, title image and optional PDF. In its Magazine Layout block, add and reorder Magazine Tile blocks, selecting an assigned article or a published Call to Action and a tile size for each. Publishing an issue also publishes its linked draft, pending and scheduled articles after validation; private articles remain private.
+* **Call to Action** (`gpch_cta`): Reusable content with an internal or external destination, action text, excerpt and featured image. Calls to Action have no public detail page and must be published separately from issues.
 
-Lower position values are ordered first, although the grid may fill gaps with later tiles. The same Call to Action can be placed in multiple issues with a different position in each.
 
 ## Development
 
@@ -28,12 +27,15 @@ Make sure to use the configured code linters for PHP, JS, CSS and Markdown. See 
 
 ### Stylesheets
 
-Three stylesheets are generated using SCSS:
+The theme and editor stylesheets are generated using SCSS:
 
 ``` bash
 sass src/scss/style.scss style.css --style=compressed
 sass src/scss/editor-style.scss admin/css/editor-style.css --style=compressed
 ```
+
+Custom block styles live alongside their blocks in `src/blocks/` and are built
+with their scripts and block metadata using `npm run build`.
 
 ### Translations
 

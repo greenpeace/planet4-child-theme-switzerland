@@ -241,7 +241,7 @@ function gpch_event_create_custom_fields() {
 					),
 				),
 				'menu_order'            => 0,
-				'position'              => 'acf_after_title',
+				'position'              => 'side',
 				'style'                 => 'default',
 				'label_placement'       => 'top',
 				'instruction_placement' => 'label',

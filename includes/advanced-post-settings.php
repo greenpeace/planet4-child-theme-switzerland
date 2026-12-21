@@ -80,7 +80,7 @@ if ( function_exists( 'acf_add_local_field_group' ) ) {
 				),
 			),
 			'menu_order'            => 0,
-			'position'              => 'normal',
+			'position'              => 'side',
 			'style'                 => 'default',
 			'label_placement'       => 'top',
 			'instruction_placement' => 'label',
@@ -90,6 +90,27 @@ if ( function_exists( 'acf_add_local_field_group' ) ) {
 		)
 	);
 }
+
+/**
+ * Enqueue ACF styles on post editor screens.
+ *
+ * @param string $hook_suffix Current admin page.
+ * @return void
+ */
+function gpch_acf_enqueue_editor_styles( $hook_suffix ) {
+	if ( ! in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) ) {
+		return;
+	}
+
+	$style = '/admin/css/acf-editor.css';
+	wp_enqueue_style(
+		'gpch-acf-editor',
+		get_stylesheet_directory_uri() . $style,
+		array(),
+		filemtime( get_stylesheet_directory() . $style )
+	);
+}
+add_action( 'admin_enqueue_scripts', 'gpch_acf_enqueue_editor_styles' );
 
 register_post_meta(
 	'post',
