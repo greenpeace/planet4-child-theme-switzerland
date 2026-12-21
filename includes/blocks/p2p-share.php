@@ -24,26 +24,6 @@ function gpch_p2p_share() {
 gpch_p2p_share();
 
 /**
- * Keep the block category available without the blocks plugin.
- *
- * @param array $categories Registered block categories.
- * @return array
- */
-function gpch_p2p_block_category( $categories ) {
-	foreach ( $categories as $category ) {
-		if ( 'gpch' === $category['slug'] ) {
-			return $categories;
-		}
-	}
-	$categories[] = [
-		'slug'  => 'gpch',
-		'title' => 'GPCH',
-	];
-	return $categories;
-}
-add_filter( 'block_categories_all', 'gpch_p2p_block_category', 20 );
-
-/**
  * Load the original translations when the blocks plugin is not installed.
  */
 function gpch_p2p_load_translations() {

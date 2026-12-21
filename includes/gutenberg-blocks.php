@@ -1,5 +1,26 @@
 <?php
 /**
+ * Register the shared GPCH block category if the blocks plugin has not done so.
+ *
+ * @param array $categories Registered block categories.
+ * @return array
+ */
+function gpch_block_category( $categories ) {
+	foreach ( $categories as $category ) {
+		if ( 'gpch' === $category['slug'] ) {
+			return $categories;
+		}
+	}
+
+	$categories[] = [
+		'slug'  => 'gpch',
+		'title' => 'GPCH',
+	];
+	return $categories;
+}
+add_filter( 'block_categories_all', 'gpch_block_category', 20 );
+
+/**
  * Allowlist for Gutenberg Blocks
  *
  * @param array      $allowed_blocks Array of allowed blocks.
