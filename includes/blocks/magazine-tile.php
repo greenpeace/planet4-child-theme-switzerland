@@ -46,6 +46,31 @@ add_action( 'rest_api_init', 'gpch_magazine_register_block_routes' );
  */
 function gpch_magazine_tile_choices( $request ) {
 	$issue_id = (int) $request['id'];
+	// The editor's admin language may differ from the issue's language, which must determine the available tiles.
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+	$language = apply_filters( 'wpml_post_language_details', null, $issue_id );
+	$code     = is_array( $language ) ? ( $language['language_code'] ?? null ) : null;
+	if ( ! is_string( $code ) || '' === $code ) {
+		return gpch_magazine_tile_choices_for_issue( $issue_id );
+	}
+
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+	do_action( 'wpml_switch_language', $code );
+	try {
+		return gpch_magazine_tile_choices_for_issue( $issue_id );
+	} finally {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		do_action( 'wpml_switch_language', null );
+	}
+}
+
+/**
+ * Get editor choices for an issue in the current language.
+ *
+ * @param int $issue_id The magazine issue ID.
+ * @return array
+ */
+function gpch_magazine_tile_choices_for_issue( $issue_id ) {
 	$articles = get_posts(
 		array(
 			'post_type'        => 'gpch_magazinearticle',
