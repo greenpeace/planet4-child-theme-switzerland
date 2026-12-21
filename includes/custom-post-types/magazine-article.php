@@ -302,15 +302,14 @@ function gpch_magazinearticle_require_title_image_rest( $prepared_post, $request
 
 
 /**
- * Create custom fields for Magazine Articles using ACF: layout size and ordering weight
- * for the Issue overview (masonry) page.
+ * Create the magazine issue assignment field for articles.
  */
 function gpch_magazinearticle_create_custom_fields() {
 	if ( function_exists( 'acf_add_local_field_group' ) ) {
 		acf_add_local_field_group(
 			array(
 				'key'      => 'group_gpch_magazinearticle',
-				'title'    => 'Issue Overview Layout',
+				'title'    => 'Magazine Issue',
 				'fields'   => array(
 					array(
 						'key'           => 'field_gpch_magazinearticle_issue',
@@ -323,33 +322,6 @@ function gpch_magazinearticle_create_custom_fields() {
 						'multiple'      => 0,
 						'return_format' => 'id',
 						'ui'            => 1,
-					),
-					array(
-						'key'           => 'field_gpch_magazinearticle_layout_size',
-						'label'         => 'Layout Size',
-						'name'          => 'magazine_layout_size',
-						'type'          => 'select',
-						'instructions'  => 'How large this article appears on the Issue overview page.',
-						'required'      => 0,
-						'choices'       => array(
-							'1x1' => '1x1',
-							'1x2' => '1x2 (tall)',
-							'2x2' => '2x2 (large)',
-						),
-						'default_value' => '1x1',
-						'return_format' => 'value',
-					),
-					array(
-						'key'           => 'field_gpch_magazinearticle_article_position',
-						'label'         => 'Article Position',
-						'name'          => 'magazine_article_position',
-						'type'          => 'range',
-						'instructions'  => 'Lower values appear further up/first on the Issue overview page.',
-						'required'      => 0,
-						'default_value' => 0,
-						'min'           => 0,
-						'max'           => 100,
-						'step'          => 1,
 					),
 				),
 				'location' => array(

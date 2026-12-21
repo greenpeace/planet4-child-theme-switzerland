@@ -25,7 +25,6 @@ msgid "Call to Action"
 msgstr ""
 
 #: includes/custom-post-types/call-to-action.php:15
-#: includes/custom-post-types/magazine-issue-ctas.php:70
 msgid "Calls to Action"
 msgstr ""
 
@@ -61,32 +60,17 @@ msgstr ""
 msgid "Action Text"
 msgstr ""
 
-#: includes/custom-post-types/magazine-issue-ctas.php:105
+#: src/blocks/magazine-tile/index.js:48
+#: src/blocks/magazine-tile/index.js:58
 msgid "Call to Action"
 msgstr ""
 
-#: includes/custom-post-types/magazine-issue-ctas.php:106
-msgid "Select a Call to Action"
+#: src/blocks/magazine-tile/index.js:68
+msgid "Refreshing choices…"
 msgstr ""
 
-#: includes/custom-post-types/magazine-issue-ctas.php:111
-msgid "Unavailable Call to Action"
-msgstr ""
-
-#: includes/custom-post-types/magazine-issue-ctas.php:115
-msgid "Position"
-msgstr ""
-
-#: includes/custom-post-types/magazine-issue-ctas.php:148
-msgid "(no title)"
-msgstr ""
-
-#: includes/custom-post-types/magazine-issue-ctas.php:157
-msgid "Only published Calls to Action appear in the issue. Lower positions appear first."
-msgstr ""
-
-#: includes/custom-post-types/magazine-issue-ctas.php:169
-msgid "Add Call to Action"
+#: src/blocks/magazine-tile/index.js:69
+msgid "Refresh choices"
 msgstr ""
 
 #. Theme Name of the theme
@@ -831,7 +815,6 @@ msgstr ""
 
 #: build/blocks/food-quiz/index.js:1
 #: build/blocks/year-end-campaign-2026/index.js:1
-#: includes/custom-post-types/magazine-issue-ctas.php:118
 #: src/blocks/food-quiz/edit.js:192
 #: src/blocks/food-quiz/edit.js:245
 #: src/blocks/year-end-campaign-2026/edit.js:217

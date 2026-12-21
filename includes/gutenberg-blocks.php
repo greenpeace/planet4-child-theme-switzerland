@@ -28,6 +28,8 @@ function gpch_blocks_allowlist( $allowed_blocks, $context ) {
 		'planet4-child-theme-switzerland/food-quiz',
 		'planet4-child-theme-switzerland/food-quiz-result-tier-title',
 		'planet4-child-theme-switzerland/year-end-campaign-2026',
+		'planet4-child-theme-switzerland/magazine-tile',
+		'planet4-child-theme-switzerland/magazine-layout',
 
 		// allow on all content types
 		'planet4-blocks/take-action-boxout',
