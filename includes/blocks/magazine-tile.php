@@ -84,7 +84,7 @@ function gpch_magazine_tile_choices( $request ) {
 		$choices[] = array(
 			'id'       => $post->ID,
 			'type'     => $is_cta ? 'cta' : 'article',
-			'title'    => get_the_title( $post ),
+			'title'    => html_entity_decode( get_the_title( $post ), ENT_QUOTES | ENT_HTML5, get_bloginfo( 'charset' ) ),
 			'status'   => $post->post_status,
 			'image'    => $image ? $image : '',
 			'sections' => is_array( $terms ) ? wp_list_pluck( $terms, 'name' ) : array(),
