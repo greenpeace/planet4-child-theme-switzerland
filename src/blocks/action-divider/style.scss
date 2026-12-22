@@ -1,0 +1,54 @@
+.action-divider {
+	border-top: 4px solid #6c0;
+	border-bottom: 4px solid #6c0;
+	margin: 2em 0;
+	padding: 1em 2em;
+
+	.action-divider-question-wrapper {
+		overflow: hidden;
+		max-height: 300px;
+		transition: max-height 200ms;
+	}
+
+	.action-divider-text,
+	.action-divider-question {
+		text-align: center;
+		margin-top: 1rem;
+		font-weight: 700;
+
+		.dashicons-before::before {
+			color: #6c0;
+			font-size: 40px;
+			width: 40px;
+			height: 40px;
+			vertical-align: middle;
+			margin-right: 10px;
+		}
+	}
+
+	.action-divider-step2-yes .action-divider-text {
+		font-weight: 700;
+	}
+
+	.action-divider-buttons {
+		margin-top: 0;
+		text-align: center;
+
+		.wp-block-button {
+			margin-top: 0;
+			margin-bottom: 0;
+		}
+	}
+
+	.action-divider-step2 {
+		max-height: 0;
+		overflow: hidden;
+		transition: max-height 200ms;
+		transition-delay: 100ms;
+	}
+
+	.action-divider-feedback-form {
+		max-width: 500px;
+		margin: 0 auto;
+	}
+}

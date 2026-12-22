@@ -1,0 +1,38 @@
+.action-divider.action-divider-editor {
+	.action-divider-question-wrapper,
+	.action-divider-step2 {
+		max-height: none;
+		overflow: visible;
+	}
+
+	.action-divider-editor__label {
+		border-top: 1px solid #ddd;
+		color: #50575e;
+		font-size: 13px;
+		font-weight: 400;
+		margin: 1.5rem 0 0;
+		padding-top: 0.5rem;
+		text-align: left;
+	}
+
+	.action-divider-editor__negative-text {
+		min-height: 2em;
+	}
+
+	.action-divider-editor__form {
+		color: #50575e;
+		font-size: 13px;
+		text-align: center;
+	}
+}
+
+.action-divider-link-control {
+	.block-editor-link-control {
+		min-width: 0;
+		width: 100%;
+
+		.block-editor-url-input {
+			min-width: 0;
+		}
+	}
+}
