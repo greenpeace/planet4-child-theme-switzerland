@@ -10,7 +10,7 @@
 	"textdomain": "planet4-child-theme-switzerland",
 	"editorScript": "file:./index.js",
 	"editorStyle": [ "file:./index.css", "dashicons" ],
-	"style": "file:./style-index.css",
+	"style": [ "file:./style-index.css", "wp-block-button", "wp-block-buttons" ],
 	"viewScript": "file:./view.js",
 	"render": "file:./render.php",
 	"attributes": {

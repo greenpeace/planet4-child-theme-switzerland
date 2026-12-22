@@ -4,12 +4,6 @@
 	margin: 2em 0;
 	padding: 1em 2em;
 
-	.action-divider-question-wrapper {
-		overflow: hidden;
-		max-height: 300px;
-		transition: max-height 200ms;
-	}
-
 	.action-divider-text,
 	.action-divider-question {
 		text-align: center;
@@ -30,6 +24,16 @@
 		font-weight: 700;
 	}
 
+	> .wp-block-buttons,
+	.action-divider-question-wrapper > .wp-block-buttons,
+	.action-divider-step2-yes > .wp-block-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--wp--style--block-gap, 0.5em);
+	}
+
 	.action-divider-buttons {
 		margin-top: 0;
 		text-align: center;
@@ -40,15 +44,67 @@
 		}
 	}
 
-	.action-divider-step2 {
-		max-height: 0;
-		overflow: hidden;
-		transition: max-height 200ms;
-		transition-delay: 100ms;
+	.action-divider-question-wrapper {
+		.wp-block-button {
+			a {
+				background: var(--white);
+				border-color: var(--color-border-button--secondary);
+				color: var(--color-text-button--secondary);
+
+				&:hover {
+					background: var(--color-background-button--secondary-hover);
+					border-color: var(--p4-dark-green-800);
+					color: var(--white);
+				}
+			}
+		}
 	}
 
 	.action-divider-feedback-form {
 		max-width: 500px;
 		margin: 0 auto;
+	}
+
+	/* Hide step2 by default and manage question visibility */
+	&:not(.action-divider-editor) {
+		.action-divider-step2 {
+			display: none;
+		}
+
+		&.action-divider--question {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+
+			> .action-divider-question-wrapper,
+			> .action-divider-step2 {
+				grid-area: 1 / 1;
+				min-width: 0;
+			}
+		}
+
+		&.is-answered .action-divider-question-wrapper {
+			visibility: hidden;
+		}
+
+		&.is-answered .action-divider-step2.is-active {
+			display: block;
+			animation: action-divider-fade-in 200ms ease-out;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&:not(.action-divider-editor).is-answered .action-divider-step2.is-active {
+			animation: none;
+		}
+	}
+}
+
+@keyframes action-divider-fade-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
 	}
 }

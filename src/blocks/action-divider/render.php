@@ -31,16 +31,16 @@ if ( ! empty( $attributes['showQuestion'] ) ) {
 }
 wp_enqueue_style( 'dashicons' );
 ?>
-<div class="action-divider">
+<div class="action-divider<?php echo ! empty( $attributes['showQuestion'] ) ? ' action-divider--question' : ''; ?>">
 	<?php if ( ! empty( $attributes['showQuestion'] ) ) : ?>
 		<div class="action-divider-question-wrapper">
 			<p class="action-divider-question"> <?php echo esc_html( $attributes['question'] ); ?></p>
 			<div class="wp-block-buttons is-content-justification-center is-layout-flex wp-container-core-buttons-is-layout-2 wp-block-buttons-is-layout-flex">
-				<div class="wp-block-button action-divider-question-button-yes"><a class="wp-block-button__link wp-element-button"><?php echo esc_html( $attributes['yesText'] ); ?></a></div>
-				<div class="wp-block-button action-divider-question-button-no"><a class="wp-block-button__link wp-element-button"><?php echo esc_html( $attributes['noText'] ); ?></a></div>
+				<div class="wp-block-button action-divider-question-button-yes"><a class="wp-block-button__link wp-element-button" role="button" tabindex="0"><?php echo esc_html( $attributes['yesText'] ); ?></a></div>
+				<div class="wp-block-button action-divider-question-button-no"><a class="wp-block-button__link wp-element-button" role="button" tabindex="0"><?php echo esc_html( $attributes['noText'] ); ?></a></div>
 			</div>
 		</div>
-		<div class="action-divider-step2 action-divider-step2-yes">
+		<div class="action-divider-step2 action-divider-step2-yes" tabindex="-1">
 	<?php endif; ?>
 			<p class="action-divider-text"><span class="dashicons-before <?php echo esc_attr( $attributes['icon'] ); ?>"></span> <?php echo esc_html( $attributes['text'] ); ?></p>
 			<div class="wp-block-buttons is-content-justification-center is-layout-flex wp-container-core-buttons-is-layout-1 wp-block-buttons-is-layout-flex">
@@ -48,7 +48,7 @@ wp_enqueue_style( 'dashicons' );
 			</div>
 	<?php if ( ! empty( $attributes['showQuestion'] ) ) : ?>
 		</div>
-		<div class="action-divider-step2 action-divider-step2-no">
+		<div class="action-divider-step2 action-divider-step2-no" tabindex="-1">
 			<div class="action-divider-text"><?php echo $gpch_no_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 			<div class="action-divider-feedback-form">
 				<?php echo $gpch_no_form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

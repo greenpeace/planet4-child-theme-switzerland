@@ -1,22 +1,18 @@
 document.addEventListener( 'DOMContentLoaded', function () {
-	const yesButtons = document.querySelectorAll( '.action-divider .action-divider-question-button-yes' );
-	const noButtons = document.querySelectorAll( '.action-divider .action-divider-question-button-no' );
-
-	yesButtons.forEach( yesButton => {
-		yesButton.addEventListener( 'click', () => {
-			const block = yesButton.closest( '.action-divider' );
-			block.querySelector( '.action-divider-question-wrapper' ).style.maxHeight = 0;
-			block.querySelector( '.action-divider-step2-yes' ).style.maxHeight = '400px';
-			block.querySelector( '.action-divider-step2-yes' ).style.display = 'block';
+	document.querySelectorAll( '.action-divider .action-divider-question-wrapper [role="button"]' ).forEach( button => {
+		button.addEventListener( 'click', () => {
+			const block = button.closest( '.action-divider' );
+			const answer = button.closest( '.action-divider-question-button-yes' ) ? 'yes' : 'no';
+			const response = block.querySelector( `.action-divider-step2-${ answer }` );
+			response.classList.add( 'is-active' );
+			block.classList.add( 'is-answered' );
+			response.focus( { preventScroll: true } );
 		} );
-	} );
-
-	noButtons.forEach( noButton => {
-		noButton.addEventListener( 'click', () => {
-			const block = noButton.closest( '.action-divider' );
-			block.querySelector( '.action-divider-question-wrapper' ).style.maxHeight = 0;
-			block.querySelector( '.action-divider-step2-no' ).style.maxHeight = '1000px';
-			block.querySelector( '.action-divider-step2-no' ).style.display = 'block';
+		button.addEventListener( 'keydown', event => {
+			if ( event.key === 'Enter' || event.key === ' ' ) {
+				event.preventDefault();
+				button.click();
+			}
 		} );
 	} );
 } );
