@@ -9,7 +9,7 @@
 	"keywords": [ "action", "divider" ],
 	"textdomain": "planet4-child-theme-switzerland",
 	"editorScript": "file:./index.js",
-	"editorStyle": "file:./index.css",
+	"editorStyle": [ "file:./index.css", "dashicons" ],
 	"style": "file:./style-index.css",
 	"viewScript": "file:./view.js",
 	"render": "file:./render.php",

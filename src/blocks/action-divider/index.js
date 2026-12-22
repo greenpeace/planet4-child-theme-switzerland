@@ -10,6 +10,7 @@ import { PanelBody, TextControl, ToggleControl } from '@wordpress/components';
 import { useMemo } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import metadata from './block.json';
+import IconPicker from './icon-picker';
 import './style.scss';
 import './editor.scss';
 
@@ -59,12 +60,7 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 							showInitialSuggestions
 						/>
 					</div>
-					<TextControl
-						label={ __( 'Dashicon class', 'planet4-child-theme-switzerland' ) }
-						help={ __( 'Use a Dashicons class, for example dashicons-heart, or no-icon for no icon.', 'planet4-child-theme-switzerland' ) }
-						value={ icon }
-						onChange={ value => setAttributes( { icon: value } ) }
-					/>
+					<IconPicker value={ icon } onChange={ value => setAttributes( { icon: value } ) } />
 					<ToggleControl
 						label={ __( 'Ask a question before CTA', 'planet4-child-theme-switzerland' ) }
 						checked={ showQuestion }
@@ -136,7 +132,7 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 				{ ( ! showQuestion || isSelected ) && (
 					<div className={ showQuestion ? 'action-divider-step2 action-divider-step2-yes' : undefined }>
 						<p className="action-divider-text">
-							<span className={ `dashicons-before ${ icon }` } />{ ' ' }
+							<span className={ `dashicons-before ${ icon }` } aria-hidden="true" />{ ' ' }
 							<RichText
 								tagName="span"
 								aria-label={ __( 'Text', 'planet4-child-theme-switzerland' ) }
