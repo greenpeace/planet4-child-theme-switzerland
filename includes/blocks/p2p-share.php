@@ -38,39 +38,10 @@ function gpch_p2p_load_translations() {
 add_action( 'init', 'gpch_p2p_load_translations', 0 );
 
 /**
- * Keep old content functional when the old plugin block is no longer registered.
- */
-function gpch_p2p_register_legacy_block() {
-	$registry = WP_Block_Type_Registry::get_instance();
-	$new      = $registry->get_registered( 'planet4-child-theme-switzerland/p2p-share' );
-	if ( ! $new || $registry->is_registered( 'planet4-gpch-plugin-blocks/p2p-share' ) ) {
-		return;
-	}
-
-	register_block_type(
-		'planet4-gpch-plugin-blocks/p2p-share',
-		[
-			'api_version'           => 2,
-			'title'                 => $new->title,
-			'category'              => $new->category,
-			'icon'                  => $new->icon,
-			'attributes'            => $new->attributes,
-			'editor_script_handles' => $new->editor_script_handles,
-			'style_handles'         => $new->style_handles,
-			'view_script_handles'   => $new->view_script_handles,
-			'render_callback'       => [ gpch_p2p_share(), 'dynamic_render_callback' ],
-			'supports'              => [ 'inserter' => false ],
-		]
-	);
-}
-add_action( 'init', 'gpch_p2p_register_legacy_block', 20 );
-
-/**
  * Configure the theme-owned editor and frontend scripts.
  */
 function gpch_p2p_configure_scripts() {
 	$registry = WP_Block_Type_Registry::get_instance();
-	$legacy   = $registry->get_registered( 'planet4-gpch-plugin-blocks/p2p-share' );
 	$ours     = $registry->get_registered( 'planet4-child-theme-switzerland/p2p-share' );
 	if ( ! $ours ) {
 		return;
@@ -80,7 +51,6 @@ function gpch_p2p_configure_scripts() {
 		'restURL'        => rest_url(),
 		'restNonce'      => wp_create_nonce( 'wp_rest' ),
 		'postID'         => get_the_ID(),
-		'registerLegacy' => $legacy && $legacy->render_callback === [ gpch_p2p_share(), 'dynamic_render_callback' ],
 		'attributes'     => $ours->attributes,
 	];
 	foreach ( array_merge( $ours->editor_script_handles, $ours->view_script_handles ) as $handle ) {

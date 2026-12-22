@@ -6,7 +6,6 @@ use Timber\Timber;
 
 class P2PShareBlock {
 	const FULL_BLOCK_NAME = 'planet4-child-theme-switzerland/p2p-share';
-	const LEGACY_BLOCK_NAME = 'planet4-gpch-plugin-blocks/p2p-share';
 
 	private $template_file;
 	private $bitly_token;

@@ -1,4 +1,4 @@
-import { getBlockType, registerBlockType } from '@wordpress/blocks';
+import { registerBlockType } from '@wordpress/blocks';
 import metadata from './block.json';
 import Edit from './edit';
 import './style.scss';
@@ -12,12 +12,3 @@ const settings = {
 };
 
 registerBlockType( metadata, settings );
-if ( gpchP2PShare.registerLegacy && ! getBlockType( 'planet4-gpch-plugin-blocks/p2p-share' ) ) {
-	registerBlockType(
-		{ ...metadata, name: 'planet4-gpch-plugin-blocks/p2p-share' },
-		{
-			...settings,
-			supports: { inserter: false },
-		}
-	);
-}

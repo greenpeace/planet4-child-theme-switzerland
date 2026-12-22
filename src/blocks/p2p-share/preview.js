@@ -2,7 +2,7 @@
 
 export default function Preview( { attributes } ) {
 	return (
-		<div className="wp-block-planet4-gpch-plugin-blocks-p2p-share">
+		<div className="wp-block-planet4-child-theme-switzerland-p2p-share">
 			<div className="p2p-share-step p2p-share-step-1">
 				<h2>{ attributes.step1Title }</h2>
 				<div className="buttons next-step">

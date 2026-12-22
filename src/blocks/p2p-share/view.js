@@ -409,7 +409,7 @@ function initializeP2PShare( p2pShareElement ) {
 	} );
 }
 
-const p2pShareElement = document.querySelector( '.wp-block-planet4-gpch-plugin-blocks-p2p-share' );
+const p2pShareElement = document.querySelector( '.wp-block-planet4-child-theme-switzerland-p2p-share' );
 if ( p2pShareElement ) {
 	initializeP2PShare( p2pShareElement );
 }

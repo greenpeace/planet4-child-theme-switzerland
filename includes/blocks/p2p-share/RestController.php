@@ -37,7 +37,7 @@ class RestController {
 
 	private function find_first_p2p_block( $blocks ) {
 		foreach ( $blocks as $block ) {
-			if ( in_array( $block['blockName'], [ P2PShareBlock::FULL_BLOCK_NAME, P2PShareBlock::LEGACY_BLOCK_NAME ], true ) ) {
+			if ( P2PShareBlock::FULL_BLOCK_NAME === $block['blockName'] ) {
 				return $block;
 			}
 			$found = $this->find_first_p2p_block( $block['innerBlocks'] );
