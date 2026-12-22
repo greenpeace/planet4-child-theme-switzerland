@@ -34,7 +34,7 @@ function gpch_blocks_allowlist( $allowed_blocks, $context ) {
 		'acf/p4-gpch-block-form-counter-text',
 		'acf/p4-gpch-block-donation-progress-bar',
 		'acf/p4-gpch-block-magazine-articles',
-		'acf/p4-gpch-block-gpch-events',
+		'planet4-child-theme-switzerland/events',
 		'acf/p4-gpch-block-newsletter',
 		'acf/p4-gpch-block-spacer',
 		'acf/p4-gpch-block-word-cloud',

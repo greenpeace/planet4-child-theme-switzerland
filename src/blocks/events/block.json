@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 2,
+	"name": "planet4-child-theme-switzerland/events",
+	"title": "GPCH Events",
+	"description": "GPCH Events",
+	"category": "gpch",
+	"icon": "calendar",
+	"keywords": [ "events", "agenda" ],
+	"textdomain": "planet4-child-theme-switzerland",
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"eventCount": { "type": "integer", "default": 4 },
+		"display": { "type": "string", "default": "upcoming" },
+		"order": { "type": "string", "default": "asc" },
+		"tags": { "type": "array", "default": [], "items": { "type": "integer" } },
+		"ignoreTags": { "type": "boolean", "default": false },
+		"selectPosts": { "type": "array", "default": [], "items": { "type": "integer" } },
+		"noEventsText": { "type": "string", "default": "" },
+		"noEventsTextIsPlain": { "type": "boolean", "default": false }
+	}
+}
