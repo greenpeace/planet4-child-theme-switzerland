@@ -48,3 +48,17 @@ function gpch_set_year_end_campaign_2026_script_translations() {
 }
 
 add_action( 'init', 'gpch_set_year_end_campaign_2026_script_translations', 20 );
+
+/**
+ * Load the Events editor translations from the theme.
+ *
+ * @return void
+ */
+function gpch_set_events_script_translations() {
+	wp_set_script_translations(
+		'planet4-child-theme-switzerland-events-editor-script',
+		'planet4-child-theme-switzerland',
+		get_stylesheet_directory() . '/languages'
+	);
+}
+add_action( 'init', 'gpch_set_events_script_translations', 20 );
