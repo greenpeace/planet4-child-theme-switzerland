@@ -46,19 +46,6 @@ msgstr ""
 msgid "https://github.com/greenpeace"
 msgstr ""
 
-# wpml-name: 80e6cd375946e8c84dab28906fedd69f
-#: includes/advanced-post-settings.php:10
-msgid "Hide page in search engines"
-msgstr ""
-
-# wpml-name: d05c081da87c3f7706e6b79e62a03558
-#: includes/advanced-post-settings.php:13
-msgid ""
-"Outputs a \"noindex\" meta tag on the page. Search enignes like google will "
-"exclude the page from its search results. Use for landing pages, thank you "
-"pages and similar that don't need to be found through search engines."
-msgstr ""
-
 # wpml-name: 8e1954e3d594981528d0286dab2c9471
 #: includes/advanced-post-settings.php:29
 msgid "Block Popups on this page"

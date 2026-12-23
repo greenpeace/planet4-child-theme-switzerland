@@ -98,14 +98,6 @@ msgstr ""
 msgid "https://github.com/greenpeace"
 msgstr ""
 
-#: includes/advanced-post-settings.php:10
-msgid "Hide page in search engines"
-msgstr ""
-
-#: includes/advanced-post-settings.php:13
-msgid "Outputs a \"noindex\" meta tag on the page. Search enignes like google will exclude the page from its search results. Use for landing pages, thank you pages and similar that don't need to be found through search engines."
-msgstr ""
-
 #: includes/advanced-post-settings.php:29
 msgid "Block Popups on this page"
 msgstr ""
