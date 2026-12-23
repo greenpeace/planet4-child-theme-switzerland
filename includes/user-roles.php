@@ -3,249 +3,140 @@
 add_action( 'admin_init', 'gpch_user_roles' );
 
 /**
- * Adds additional user roles and manages capabilities
+ * Apply the current role configuration once per site and version.
  */
 function gpch_user_roles() {
-	// New role for HR
-	// Add the role with basic capabilities
-	// Roles are persistent, which means the role will only be added if it doesn't exist yet.
-	add_role(
-		'human-resources',
-		__( 'Human Resources', 'planet4-child-theme-switzerland' ),
-		array(
-			// General
-			'read'         => true,
+	$current_version = 1;
+	$version         = (int) get_option( 'gpch_role_migration_version', 0 );
 
-			// Media upload
-			'upload_files' => true,
-		)
-	);
-
-	// Add capabilities to hr role
-	// These capabilities are added even when the role already exists
-	// Be aware that capabilities are persistent. Removing a line below won't revoke an already granted permission.
-	// To revoke a capability, change the lines below to use remove_cap() instead of add_cap().
-	$hr_role = get_role( 'human-resources' );
-
-	if ( $hr_role ) {
-		// General
-		$hr_role->add_cap( 'read', true );
-		$hr_role->add_cap( 'upload_files', true );
-
-		// Business cards
-		$hr_role->add_cap( 'edit_business_card', true );
+	if ( $version >= $current_version ) {
+		return;
 	}
 
-	// New role for Events
-	// Add the role with basic capabilities
-	// Roles are persistent, which means the role will only be added if it doesn't exist yet.
-	add_role(
-		'gpch-events',
-		__( 'GPCH Events', 'planet4-child-theme-switzerland' ),
-		array(
-			// General
-			'read'         => true,
-
-			// Media upload
-			'upload_files' => true,
-		)
-	);
-
-	// Add capabilities to events role
-	// These capabilities are added even when the role already exists
-	// Be aware that capabilities are persistent. Removing a line below won't revoke an already granted permission.
-	// To revoke a capability, change the lines below to use remove_cap() instead of add_cap().
-	$event_role = get_role( 'gpch-events' );
-
-	if ( $event_role ) {
-		// General
-		$event_role->add_cap( 'read', true );
-		$event_role->add_cap( 'upload_files', true );
-		$event_role->add_cap( 'assign_terms', true );
-		$event_role->add_cap( 'edit_posts', true ); // Seems to be needed for the tags menu to show, doesn't allow publishing of posts
-
-		// Events
-		$event_role->add_cap( 'edit_gpch_event', true );
-		$event_role->add_cap( 'read_gpch_event', true );
-		$event_role->add_cap( 'delete_gpch_events', true );
-		$event_role->add_cap( 'edit_gpch_events', true );
-		$event_role->add_cap( 'edit_others_gpch_events', true );
-		$event_role->add_cap( 'publish_gpch_events', true );
-		$event_role->add_cap( 'read_private_gpch_events', true );
+	if ( ! gpch_apply_user_roles() ) {
+		error_log( 'GPCH role migration ' . $current_version . ' failed; it will be retried on the next admin request.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		return;
 	}
 
-	// New role for form exports and events (combined)
-	// Add the role with basic capabilities
-	// Roles are persistent, which means the role will only be added if it doesn't exist yet.
-	add_role(
-		'gpch-events-formexports',
-		__( 'GPCH Events & Form Exports', 'planet4-child-theme-switzerland' ),
-		array(
-			// General
-			'read'         => true,
+	update_option( 'gpch_role_migration_version', $current_version );
+	if ( $current_version !== (int) get_option( 'gpch_role_migration_version', 0 ) ) {
+		error_log( 'GPCH role migration ' . $current_version . ' completed, but its version could not be saved.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+	}
+}
 
-			// Media upload
-			'upload_files' => true,
-		)
-	);
-
-	// Add capabilities to events & form exports role
-	// These capabilities are added even when the role already exists
-	// Be aware that capabilities are persistent. Removing a line below won't revoke an already granted permission.
-	// To revoke a capability, change the lines below to use remove_cap() instead of add_cap().
-	$event_formexports_role = get_role( 'gpch-events-formexports' );
-
-	if ( $event_formexports_role ) {
-		// General
-		$event_formexports_role->add_cap( 'read', true );
-		$event_formexports_role->add_cap( 'upload_files', true );
-		$event_formexports_role->add_cap( 'assign_terms', true );
-		$event_formexports_role->add_cap( 'edit_posts', true ); // Seems to be needed for the tags menu to show, doesn't allow publishing of posts
-
-		// Events
-		$event_formexports_role->add_cap( 'edit_gpch_event', true );
-		$event_formexports_role->add_cap( 'read_gpch_event', true );
-		$event_formexports_role->add_cap( 'delete_gpch_events', true );
-		$event_formexports_role->add_cap( 'edit_gpch_events', true );
-		$event_formexports_role->add_cap( 'edit_others_gpch_events', true );
-		$event_formexports_role->add_cap( 'publish_gpch_events', true );
-		$event_formexports_role->add_cap( 'read_private_gpch_events', true );
-
-		// Form Exports
-		$event_formexports_role->add_cap( 'gravityforms_view_entries', true );
-		$event_formexports_role->add_cap( 'gravityforms_edit_entries', true );
-		$event_formexports_role->add_cap( 'gravityforms_delete_entries', true );
-		$event_formexports_role->add_cap( 'gravityforms_view_entry_notes', true );
-		$event_formexports_role->add_cap( 'gravityforms_edit_entry_notes', true );
-		$event_formexports_role->add_cap( 'gravityforms_export_entries', true );
-
-		// Business cards
-		$event_formexports_role->add_cap( 'edit_business_card', true );
+/**
+ * Set up current roles and remove retired role definitions.
+ *
+ * @return bool Whether the changes were persisted.
+ */
+function gpch_apply_user_roles() {
+	$wp_roles = wp_roles();
+	if ( ! $wp_roles->use_db ) {
+		return false;
 	}
 
-	// New role for content feedback
-	// Add the role with basic capabilities
-	// Roles are persistent, which means the role will only be added if it doesn't exist yet.
-	add_role(
-		'gpch-feedback',
-		__( 'GPCH Content Feedback', 'planet4-child-theme-switzerland' ),
-		array(
-			// General
-			'read'         => true,
+	$basic_caps                = [
+		'read'         => true,
+		'upload_files' => true,
+	];
+	$event_caps                = [
+		'edit_gpch_event'          => true,
+		'read_gpch_event'          => true,
+		'delete_gpch_events'       => true,
+		'edit_gpch_events'         => true,
+		'edit_others_gpch_events'  => true,
+		'publish_gpch_events'      => true,
+		'read_private_gpch_events' => true,
+	];
+	$form_export_caps          = [
+		'gravityforms_view_entries'     => true,
+		'gravityforms_edit_entries'     => true,
+		'gravityforms_delete_entries'   => true,
+		'gravityforms_view_entry_notes' => true,
+		'gravityforms_edit_entry_notes' => true,
+		'gravityforms_export_entries'   => true,
+	];
+	$business_card_caps        = [ 'edit_business_card' => true ];
+	$event_menu_caps           = [
+		'assign_terms' => true,
+		'edit_posts'   => true,
+	];
+	$editor_gravity_forms_caps = [
+		'gravityforms_edit_forms'       => true,
+		'gravityforms_delete_forms'     => true,
+		'gravityforms_create_form'      => true,
+		'gravityforms_view_entries'     => true,
+		'gravityforms_edit_entries'     => true,
+		'gravityforms_delete_entries'   => true,
+		'gravityforms_view_settings'    => false,
+		'gravityforms_edit_settings'    => false,
+		'gravityforms_export_entries'   => true,
+		'gravityforms_uninstall'        => false,
+		'gravityforms_view_entry_notes' => true,
+		'gravityforms_edit_entry_notes' => true,
+		'gravityforms_view_updates'     => false,
+		'gravityforms_view_addons'      => false,
+		'gravityforms_preview_forms'    => true,
+		'gravityforms_system_status'    => false,
+		'gravityforms_logging'          => false,
+	];
 
-			// Media upload
-			'upload_files' => true,
-		)
-	);
+	$custom_roles = [
+		'gpch-events'             => __( 'GPCH Events', 'planet4-child-theme-switzerland' ),
+		'gpch-events-formexports' => __( 'GPCH Events & Form Exports', 'planet4-child-theme-switzerland' ),
+		'gpch-businesscard'       => __( 'GPCH Business Card', 'planet4-child-theme-switzerland' ),
+	];
+	$role_caps    = [
+		'gpch-events'             => $basic_caps + $event_menu_caps + $event_caps,
+		'gpch-events-formexports' => $basic_caps + $event_menu_caps + $event_caps + $form_export_caps + $business_card_caps,
+		'gpch-businesscard'       => $basic_caps + $business_card_caps,
+		'editor'                  => $event_caps + $editor_gravity_forms_caps + $business_card_caps,
+		'administrator'           => $event_caps + $business_card_caps,
+	];
 
-	// Add capabilities to previews role
-	// These capabilities are added even when the role already exists
-	// Be aware that capabilities are persistent. Removing a line below won't revoke an already granted permission.
-	// To revoke a capability, change the lines below to use remove_cap() instead of add_cap().
-	$feedback_role = get_role( 'gpch-feedback' );
-
-	if ( $feedback_role ) {
-		// General
-		$feedback_role->add_cap( 'read', true );
-		$feedback_role->add_cap( 'upload_files', true );
-
-		// Role specific capabilities
-		$feedback_role->add_cap( 'edit_posts', true );
-		$feedback_role->add_cap( 'edit_pages', true );
-		$feedback_role->add_cap( 'edit_others_posts', true );
-		$feedback_role->add_cap( 'edit_others_pages', true );
-
-		// Events
-		$event_formexports_role->add_cap( 'edit_gpch_event', true );
-		$event_formexports_role->add_cap( 'read_gpch_event', true );
-		$event_formexports_role->add_cap( 'edit_gpch_events', true );
-		$event_formexports_role->add_cap( 'edit_others_gpch_events', true );
+	foreach ( $custom_roles as $role_name => $display_name ) {
+		add_role( $role_name, $display_name, $role_caps[ $role_name ] );
 	}
 
-	add_role(
-		'gpch-businesscard',
-		__( 'GPCH Business Card', 'planet4-child-theme-switzerland' ),
-		array(
-			// General
-			'read'         => true,
+	foreach ( $role_caps as $role_name => $capabilities ) {
+		$role = get_role( $role_name );
+		if ( ! $role ) {
+			return false;
+		}
 
-			// Media upload
-			'upload_files' => true,
-		)
-	);
-
-	// Add capabilities to business card role
-	// These capabilities are added even when the role already exists
-	// Be aware that capabilities are persistent. Removing a line below won't revoke an already granted permission.
-	// To revoke a capability, change the lines below to use remove_cap() instead of add_cap().
-	$businesscard_role = get_role( 'gpch-businesscard' );
-
-	if ( $businesscard_role ) {
-		// General
-		$businesscard_role->add_cap( 'read', true );
-		$businesscard_role->add_cap( 'upload_files', true );
-
-		// Business cards
-		$businesscard_role->add_cap( 'edit_business_card', true );
+		foreach ( $capabilities as $capability => $grant ) {
+			if ( ! array_key_exists( $capability, $role->capabilities ) || $role->capabilities[ $capability ] !== $grant ) {
+				$role->add_cap( $capability, $grant );
+			}
+		}
 	}
 
-	// Add capabilities to editor role
-	// Be aware that capabilities are persistent. Removing a line below won't revoke an already granted permission.
-	// To revoke a capability, change the lines below to use remove_cap() instead of add_cap().
-	$editor_role = get_role( 'editor' );
-
-	if ( $editor_role ) {
-		// Events
-		$editor_role->add_cap( 'edit_gpch_event', true );
-		$editor_role->add_cap( 'read_gpch_event', true );
-		$editor_role->add_cap( 'delete_gpch_events', true );
-		$editor_role->add_cap( 'edit_gpch_events', true );
-		$editor_role->add_cap( 'edit_others_gpch_events', true );
-		$editor_role->add_cap( 'publish_gpch_events', true );
-		$editor_role->add_cap( 'read_private_gpch_events', true );
-
-		// Gravity forms
-		// see: https://docs.gravityforms.com/role-management-guide/#gravity-forms-core-capabilities
-		$editor_role->add_cap( 'gravityforms_edit_forms', true );
-		$editor_role->add_cap( 'gravityforms_delete_forms', true );
-		$editor_role->add_cap( 'gravityforms_create_form', true );
-		$editor_role->add_cap( 'gravityforms_view_entries', true );
-		$editor_role->add_cap( 'gravityforms_edit_entries', true );
-		$editor_role->add_cap( 'gravityforms_delete_entries', true );
-		$editor_role->add_cap( 'gravityforms_view_settings', false );
-		$editor_role->add_cap( 'gravityforms_edit_settings', false );
-		$editor_role->add_cap( 'gravityforms_export_entries', true );
-		$editor_role->add_cap( 'gravityforms_uninstall', false );
-		$editor_role->add_cap( 'gravityforms_view_entry_notes', true );
-		$editor_role->add_cap( 'gravityforms_edit_entry_notes', true );
-		$editor_role->add_cap( 'gravityforms_view_updates', false );
-		$editor_role->add_cap( 'gravityforms_view_addons', false );
-		$editor_role->add_cap( 'gravityforms_preview_forms', true );
-		$editor_role->add_cap( 'gravityforms_system_status', false );
-		$editor_role->add_cap( 'gravityforms_logging', false );
-
-		// Business cards
-		$editor_role->add_cap( 'edit_business_card', true );
+	$retired_roles = [ 'human-resources', 'gpch-feedback' ];
+	foreach ( $retired_roles as $role_name ) {
+		remove_role( $role_name );
 	}
 
-	// Add capabilities to admin role
-	// Be aware that capabilities are persistent. Removing a line below won't revoke an already granted permission.
-	// To revoke a capability, change the lines below to use remove_cap() instead of add_cap().
-	$admin_role = get_role( 'administrator' );
-
-	if ( $admin_role ) {
-		// Events
-		$admin_role->add_cap( 'edit_gpch_event', true );
-		$admin_role->add_cap( 'read_gpch_event', true );
-		$admin_role->add_cap( 'delete_gpch_events', true );
-		$admin_role->add_cap( 'edit_gpch_events', true );
-		$admin_role->add_cap( 'edit_others_gpch_events', true );
-		$admin_role->add_cap( 'publish_gpch_events', true );
-		$admin_role->add_cap( 'read_private_gpch_events', true );
-
-		// Business cards
-		$admin_role->add_cap( 'edit_business_card', true );
+	$stored_roles = get_option( $wp_roles->role_key, [] );
+	if ( ! is_array( $stored_roles ) ) {
+		return false;
 	}
+	foreach ( $role_caps as $role_name => $capabilities ) {
+		foreach ( $capabilities as $capability => $grant ) {
+			if ( ! isset( $stored_roles[ $role_name ]['capabilities'] ) ||
+				! is_array( $stored_roles[ $role_name ]['capabilities'] ) ||
+				! array_key_exists( $capability, $stored_roles[ $role_name ]['capabilities'] ) ||
+				$stored_roles[ $role_name ]['capabilities'][ $capability ] !== $grant ) {
+				return false;
+			}
+		}
+	}
+	foreach ( $retired_roles as $role_name ) {
+		if ( isset( $stored_roles[ $role_name ] ) ) {
+			return false;
+		}
+	}
+
+	return true;
 }
 
 

@@ -16,6 +16,11 @@ The theme registers four post types in [includes/custom-post-types.php](includes
 * **Magazine Issue** (`gpch_magazine_issue`): An issue has a number, title image and optional PDF. In its Magazine Layout block, add and reorder Magazine Tile blocks, selecting an assigned article or a published Call to Action and a tile size for each. Publishing an issue also publishes its linked draft, pending and scheduled articles after validation; private articles remain private.
 * **Call to Action** (`gpch_cta`): Reusable content with an internal or external destination, action text, excerpt and featured image. Calls to Action have no public detail page and must be published separately from issues.
 
+## User roles
+
+Role changes run once per site and version on the next admin request. WordPress does not remove their assignments from user metadata; check and reassign affected users before deploying if either role is still in use.
+
+For subsequent changes, update the role configuration in [includes/user-roles.php](includes/user-roles.php) and increment `$current_version`. Explicitly remove capabilities or roles when revoking them; deleting them from the configuration does not remove them from the database. 
 
 ## Development
 
@@ -36,6 +41,57 @@ sass src/scss/editor-style.scss admin/css/editor-style.css --style=compressed
 
 Custom block styles live alongside their blocks in `src/blocks/` and are built
 with their scripts and block metadata using `npm run build`.
+The Events block is native to the theme. Its event post type retains its
+existing ACF fields; the block's own settings no longer use ACF. Migrate saved
+ACF Events blocks using the instance repository's post-deploy task when the
+theme and blocks plugin are deployed together.
+The empty-state setting is a single paragraph of plain text.
+Run `php tests/EventsBlockTest.php` and `node tests/EventsEditorTest.js`
+for focused Events block regression checks.
+The Action Divider block is native to the theme and does not require the GPCH
+blocks plugin or ACF. Existing ACF Action Divider content must be migrated
+using the instance repository's post-deploy task during the coordinated release.
+In the editor, selecting the block reveals both editable question outcomes;
+otherwise its preview shows the initial state. The CTA is editable directly in
+the preview; link, icon and feedback settings are in the block sidebar.
+Choose an icon visually in the sidebar; the searchable picker includes the
+original block's Dashicons and retains existing icon values.
+The icon picker can be searched and navigated with the keyboard; the selected
+icon also appears in the CTA preview.
+The block loads WordPress's button styles for its own button markup, including
+on pages without a separate Buttons block.
+Question responses fade in while the question's space remains reserved;
+reduced-motion preferences disable the fade. Taller responses can still expand
+the block to fit their content.
+Its focused regression checks are `php tests/ActionDividerRenderTest.php`,
+`node tests/ActionDividerViewTest.js`, `node tests/ActionDividerEditorTest.js`,
+and `node tests/ActionDividerIconPickerTest.js`.
+For sidebar layout checks, run `WORDPRESS_CORE_DIR=/path/to/wordpress node tests/ActionDividerLinkLayoutTest.js`
+with a Playwright Chromium browser installed (or set `BROWSER_EXECUTABLE`).
+Use the same environment to run `node tests/ActionDividerButtonLayoutTest.js`
+for the button layout checks.
+Run `node tests/ActionDividerTransitionTest.js` for the frontend transition checks.
+Theme blocks use the shared GPCH inserter category, registered in
+`includes/gutenberg-blocks.php` when the blocks plugin has not already registered it.
+Their categories are defined in each block's `block.json`.
+Run `php tests/BlockCategoriesTest.php` after a build to check category registration
+and generated block metadata.
+
+The P2P Share block's SMS, email and Bitly integrations use the existing child
+theme options. The instance repository contains the post-deploy content migration;
+content using the old plugin block name must be migrated before using this theme.
+The original P2P translation domain and catalogs are retained for compatibility.
+Its attribute schema is defined in `src/blocks/p2p-share/block.json`; translated
+defaults are supplied to both PHP and the editor during registration. Rendering,
+REST endpoints and share-link generation are kept in separate PHP classes. The
+frontend continues to operate on the first P2P block in a post, matching the REST
+endpoints' existing first-block lookup.
+The PHP regression checks can be run with a local WordPress core checkout:
+
+```bash
+WORDPRESS_CORE_DIR=/path/to/wordpress php tests/P2PShareTest.php
+for case in missing null empty empty-url valid; do php tests/P2PShareEmailTest.php "$case"; done
+```
 
 ### Translations
 
