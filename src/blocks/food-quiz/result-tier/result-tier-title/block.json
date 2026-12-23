@@ -4,6 +4,7 @@
 	"name": "planet4-child-theme-switzerland/food-quiz-result-tier-title",
 	"version": "0.1.0",
 	"title": "Food Quiz Result Tier Title",
+	"category": "gpch",
 	"parent": ["planet4-child-theme-switzerland/food-quiz-result-tier"],
 	"supports": {
 		"html": false,

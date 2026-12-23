@@ -3,7 +3,7 @@
   "apiVersion": 3,
   "name": "planet4-child-theme-switzerland/magazine-layout",
   "title": "Magazine Layout",
-  "category": "widgets",
+  "category": "gpch",
   "icon": "grid-view",
   "description": "Arrange magazine articles and calls to action in a grid.",
   "textdomain": "planet4-child-theme-switzerland",

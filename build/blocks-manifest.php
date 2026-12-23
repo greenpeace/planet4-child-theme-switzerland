@@ -1,13 +1,144 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'action-divider' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 2,
+		'name' => 'planet4-child-theme-switzerland/action-divider',
+		'title' => 'Action Divider',
+		'description' => 'Divider Block with Donation Button',
+		'category' => 'gpch',
+		'icon' => 'minus',
+		'keywords' => array(
+			'action',
+			'divider'
+		),
+		'textdomain' => 'planet4-child-theme-switzerland',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => array(
+			'file:./index.css',
+			'dashicons'
+		),
+		'style' => array(
+			'file:./style-index.css',
+			'wp-block-button',
+			'wp-block-buttons'
+		),
+		'viewScript' => 'file:./view.js',
+		'render' => 'file:./render.php',
+		'attributes' => array(
+			'text' => array(
+				'type' => 'string',
+				'default' => 'Unsere Arbeit wird durch Spenden ermöglicht.'
+			),
+			'actionLink' => array(
+				'type' => 'object'
+			),
+			'icon' => array(
+				'type' => 'string',
+				'default' => 'no-icon'
+			),
+			'showQuestion' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'question' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'yesText' => array(
+				'type' => 'string',
+				'default' => 'Yes'
+			),
+			'noText' => array(
+				'type' => 'string',
+				'default' => 'No'
+			),
+			'negativeText' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'showFeedbackForm' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'formId' => array(
+				'type' => 'integer',
+				'default' => 0
+			)
+		)
+	),
+	'events' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 2,
+		'name' => 'planet4-child-theme-switzerland/events',
+		'title' => 'GPCH Events',
+		'description' => 'GPCH Events',
+		'category' => 'gpch',
+		'icon' => 'calendar',
+		'keywords' => array(
+			'events',
+			'agenda'
+		),
+		'textdomain' => 'planet4-child-theme-switzerland',
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./render.php',
+		'attributes' => array(
+			'title' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'eventCount' => array(
+				'type' => 'integer',
+				'default' => 4
+			),
+			'display' => array(
+				'type' => 'string',
+				'default' => 'upcoming'
+			),
+			'order' => array(
+				'type' => 'string',
+				'default' => 'asc'
+			),
+			'tags' => array(
+				'type' => 'array',
+				'default' => array(
+					
+				),
+				'items' => array(
+					'type' => 'integer'
+				)
+			),
+			'ignoreTags' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'selectPosts' => array(
+				'type' => 'array',
+				'default' => array(
+					
+				),
+				'items' => array(
+					'type' => 'integer'
+				)
+			),
+			'noEventsText' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'noEventsTextIsPlain' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		)
+	),
 	'food-quiz' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'planet4-child-theme-switzerland/food-quiz',
 		'version' => '0.1.0',
 		'title' => 'Food Quiz',
-		'category' => 'media',
+		'category' => 'gpch',
 		'icon' => 'carrot',
 		'description' => 'CCC Interactive Food Quiz',
 		'keywords' => array(
@@ -160,7 +291,7 @@ return array(
 		'apiVersion' => 3,
 		'name' => 'planet4-child-theme-switzerland/magazine-layout',
 		'title' => 'Magazine Layout',
-		'category' => 'widgets',
+		'category' => 'gpch',
 		'icon' => 'grid-view',
 		'description' => 'Arrange magazine articles and calls to action in a grid.',
 		'textdomain' => 'planet4-child-theme-switzerland',
@@ -177,7 +308,7 @@ return array(
 		'apiVersion' => 3,
 		'name' => 'planet4-child-theme-switzerland/magazine-tile',
 		'title' => 'Magazine Tile',
-		'category' => 'widgets',
+		'category' => 'gpch',
 		'icon' => 'format-image',
 		'description' => 'Display an article or call to action in a magazine layout.',
 		'textdomain' => 'planet4-child-theme-switzerland',
@@ -207,13 +338,105 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'style' => 'file:./style-index.css'
 	),
+	'p2p-share' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 2,
+		'name' => 'planet4-child-theme-switzerland/p2p-share',
+		'title' => 'P2P Share',
+		'category' => 'gpch',
+		'icon' => 'share',
+		'textdomain' => 'planet4-gpch-plugin-blocks',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'viewScript' => 'file:./view.js',
+		'render' => 'file:./render.php',
+		'attributes' => array(
+			'step1Title' => array(
+				'type' => 'string',
+				'default' => 'How many people can you motivate to also sign the petition?'
+			),
+			'showDonation' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'donationButtonText' => array(
+				'type' => 'string',
+				'default' => 'I prefer to make a donation'
+			),
+			'donationButtonBehavior' => array(
+				'type' => 'string'
+			),
+			'donationAnchor' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'step2Title' => array(
+				'type' => 'string',
+				'default' => 'How will you be able to reach your friends best?'
+			),
+			'shareText' => array(
+				'type' => 'string',
+				'default' => 'I just signed this petition, it\'s a very important topic. Click here to sign it also: '
+			),
+			'shareTextShort' => array(
+				'type' => 'string',
+				'default' => 'I just signed this petition, it\'s a very important topic. Click here to sign it also: '
+			),
+			'shareLink' => array(
+				'type' => 'object'
+			),
+			'utmMedium' => array(
+				'type' => 'string',
+				'default' => 'p2p'
+			),
+			'utmCampaign' => array(
+				'type' => 'string'
+			),
+			'whatsAppSmsCTA' => array(
+				'type' => 'string',
+				'default' => 'Thank you for sharing on WhatsApp! Click this link, you will be able to edit the message before sending it: '
+			),
+			'telegramSmsCTA' => array(
+				'type' => 'string',
+				'default' => 'Thank you for sharing on Telegram! Click this link, you will be able to edit the message before sending it: '
+			),
+			'threemaMessage' => array(
+				'type' => 'string',
+				'default' => 'Thank you for sharing on Threema! Please copy the following message and send it to your friends.'
+			),
+			'smsMessage' => array(
+				'type' => 'string',
+				'default' => 'Thank you for sharing by SMS! Please copy the following message and send it to your friends.'
+			),
+			'signalMessage' => array(
+				'type' => 'string',
+				'default' => 'Thank you for sharing on Signal! Please copy the following message and send it to your friends.'
+			),
+			'emailText' => array(
+				'type' => 'string',
+				'default' => 'Hi, I just signed this petition. Can I ask you to sign it too? CTA_LINK'
+			),
+			'emailSubject' => array(
+				'type' => 'string',
+				'default' => 'Help by also signing this petition!'
+			),
+			'bg_color' => array(
+				'type' => 'string',
+				'default' => '#000000'
+			),
+			'text_color' => array(
+				'type' => 'string',
+				'default' => '#ffffff'
+			)
+		)
+	),
 	'year-end-campaign-2026' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'planet4-child-theme-switzerland/year-end-campaign-2026',
 		'version' => '0.1.0',
 		'title' => 'Year end campaign 2026',
-		'category' => 'media',
+		'category' => 'gpch',
 		'icon' => 'visibility',
 		'description' => 'Interactive deep-sea animal case files for the 2026 year-end campaign.',
 		'keywords' => array(
@@ -343,6 +566,7 @@ return array(
 		'name' => 'planet4-child-theme-switzerland/food-quiz-result-tier',
 		'version' => '0.1.0',
 		'title' => 'Food Quiz Result Tier',
+		'category' => 'gpch',
 		'parent' => array(
 			'planet4-child-theme-switzerland/food-quiz'
 		),
@@ -371,6 +595,7 @@ return array(
 		'name' => 'planet4-child-theme-switzerland/food-quiz-tier',
 		'version' => '0.1.0',
 		'title' => 'Food Quiz Tier',
+		'category' => 'gpch',
 		'parent' => array(
 			'planet4-child-theme-switzerland/food-quiz'
 		),
@@ -393,6 +618,7 @@ return array(
 		'name' => 'planet4-child-theme-switzerland/food-quiz-result-tier-title',
 		'version' => '0.1.0',
 		'title' => 'Food Quiz Result Tier Title',
+		'category' => 'gpch',
 		'parent' => array(
 			'planet4-child-theme-switzerland/food-quiz-result-tier'
 		),

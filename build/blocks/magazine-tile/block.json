@@ -3,7 +3,7 @@
   "apiVersion": 3,
   "name": "planet4-child-theme-switzerland/magazine-tile",
   "title": "Magazine Tile",
-  "category": "widgets",
+  "category": "gpch",
   "icon": "format-image",
   "description": "Display an article or call to action in a magazine layout.",
   "textdomain": "planet4-child-theme-switzerland",

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "planet4-child-theme-switzerland/action-divider",
+  "title": "Action Divider",
+  "description": "Divider Block with Donation Button",
+  "category": "gpch",
+  "icon": "minus",
+  "keywords": [
+    "action",
+    "divider"
+  ],
+  "textdomain": "planet4-child-theme-switzerland",
+  "editorScript": "file:./index.js",
+  "editorStyle": [
+    "file:./index.css",
+    "dashicons"
+  ],
+  "style": [
+    "file:./style-index.css",
+    "wp-block-button",
+    "wp-block-buttons"
+  ],
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php",
+  "attributes": {
+    "text": {
+      "type": "string",
+      "default": "Unsere Arbeit wird durch Spenden ermöglicht."
+    },
+    "actionLink": {
+      "type": "object"
+    },
+    "icon": {
+      "type": "string",
+      "default": "no-icon"
+    },
+    "showQuestion": {
+      "type": "boolean",
+      "default": false
+    },
+    "question": {
+      "type": "string",
+      "default": ""
+    },
+    "yesText": {
+      "type": "string",
+      "default": "Yes"
+    },
+    "noText": {
+      "type": "string",
+      "default": "No"
+    },
+    "negativeText": {
+      "type": "string",
+      "default": ""
+    },
+    "showFeedbackForm": {
+      "type": "boolean",
+      "default": false
+    },
+    "formId": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}
