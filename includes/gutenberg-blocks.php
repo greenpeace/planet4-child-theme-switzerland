@@ -23,12 +23,23 @@ add_filter( 'block_categories_all', 'gpch_block_category', 20 );
 /**
  * Allowlist for Gutenberg Blocks
  *
- * @param array      $allowed_blocks Array of allowed blocks.
+ * @param array|bool $allowed_blocks Array of allowed blocks, or a boolean for all or none.
  * @param WP_Context $context The current context.
  *
- * @return array
+ * @return array|bool
  */
 function gpch_blocks_allowlist( $allowed_blocks, $context ) {
+	if ( false === $allowed_blocks ) {
+		return false;
+	}
+
+	if ( true === $allowed_blocks ) {
+		$allowed_blocks = array_keys( WP_Block_Type_Registry::get_instance()->get_all_registered() );
+	}
+
+	// Remove core/details block from the allowed blocks list
+	$allowed_blocks = array_values( array_diff( $allowed_blocks, [ 'core/details' ] ) );
+
 	$additional_blocks = [
 		'acf/p4-gpch-block-form-progress-bar',
 		'acf/p4-gpch-block-form-counter-text',
