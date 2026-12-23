@@ -1,0 +1,25 @@
+/* Remove the underline from footnote links */
+.post-details .wp-block-list,
+.post-details p:not(.article-list-item-meta),
+.post-details > ol li,
+.post-details > ul li {
+	sup a {
+		border-bottom: none;
+	}
+}
+
+.page-content .wp-block-list,
+.page-content p:not(.article-list-item-meta),
+.page-content > ol li,
+.page-content > ul li {
+	sup a {
+		border-bottom: none;
+	}
+}
+
+.post-details .wp-block-footnotes,
+.page-content .wp-block-footnotes {
+	li a {
+		border-bottom: none;
+	}
+}
