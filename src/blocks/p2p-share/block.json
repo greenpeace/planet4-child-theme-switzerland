@@ -1,0 +1,62 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 2,
+	"name": "planet4-child-theme-switzerland/p2p-share",
+	"title": "P2P Share",
+	"category": "gpch",
+	"icon": "share",
+	"textdomain": "planet4-gpch-plugin-blocks",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"step1Title": {
+			"type": "string",
+			"default": "How many people can you motivate to also sign the petition?"
+		},
+		"showDonation": { "type": "boolean", "default": false },
+		"donationButtonText": { "type": "string", "default": "I prefer to make a donation" },
+		"donationButtonBehavior": { "type": "string" },
+		"donationAnchor": { "type": "string", "default": "" },
+		"step2Title": { "type": "string", "default": "How will you be able to reach your friends best?" },
+		"shareText": {
+			"type": "string",
+			"default": "I just signed this petition, it's a very important topic. Click here to sign it also: "
+		},
+		"shareTextShort": {
+			"type": "string",
+			"default": "I just signed this petition, it's a very important topic. Click here to sign it also: "
+		},
+		"shareLink": { "type": "object" },
+		"utmMedium": { "type": "string", "default": "p2p" },
+		"utmCampaign": { "type": "string" },
+		"whatsAppSmsCTA": {
+			"type": "string",
+			"default": "Thank you for sharing on WhatsApp! Click this link, you will be able to edit the message before sending it: "
+		},
+		"telegramSmsCTA": {
+			"type": "string",
+			"default": "Thank you for sharing on Telegram! Click this link, you will be able to edit the message before sending it: "
+		},
+		"threemaMessage": {
+			"type": "string",
+			"default": "Thank you for sharing on Threema! Please copy the following message and send it to your friends."
+		},
+		"smsMessage": {
+			"type": "string",
+			"default": "Thank you for sharing by SMS! Please copy the following message and send it to your friends."
+		},
+		"signalMessage": {
+			"type": "string",
+			"default": "Thank you for sharing on Signal! Please copy the following message and send it to your friends."
+		},
+		"emailText": {
+			"type": "string",
+			"default": "Hi, I just signed this petition. Can I ask you to sign it too? CTA_LINK"
+		},
+		"emailSubject": { "type": "string", "default": "Help by also signing this petition!" },
+		"bg_color": { "type": "string", "default": "#000000" },
+		"text_color": { "type": "string", "default": "#ffffff" }
+	}
+}

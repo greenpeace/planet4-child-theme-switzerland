@@ -23,7 +23,9 @@
 		"@wordpress/scripts": "^38.0.1"
 	},
 	"dependencies": {
-		"@wordpress/icons": "^21.2.1"
+		"@wordpress/icons": "^21.2.1",
+		"classnames": "^2.5.1",
+		"libphonenumber-js": "^1.13.19"
 	},
 	"peerDependencies": {
 		"@wordpress/api-fetch": "*",
