@@ -1376,3 +1376,27 @@ msgstr ""
 # wpml-name: 44749712dbec183e983dcd78a7736c41
 #~ msgid "Date"
 #~ msgstr "Datum"
+
+#: src/blocks/form-progress/block.json
+msgctxt "block title"
+msgid "Form Progress"
+msgstr "Formularfortschritt"
+
+#: src/blocks/form-progress/block.json
+msgctxt "block description"
+msgid "Display progress using Gravity Forms and global counters."
+msgstr "Fortschritt mit Gravity Forms und globalen Zählern anzeigen."
+
+#: src/blocks/form-progress/block.json
+msgctxt "block style label"
+msgid "Progress Bar"
+msgstr "Fortschrittsbalken"
+
+#: src/blocks/form-progress/block.json
+msgctxt "block style label"
+msgid "Text only"
+msgstr "Nur Text"
+
+#: src/blocks/form-progress/render.php
+msgid "Form progress"
+msgstr "Formularfortschritt"

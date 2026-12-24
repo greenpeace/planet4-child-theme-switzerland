@@ -30,8 +30,7 @@ add_filter( 'block_categories_all', 'gpch_block_category', 20 );
  */
 function gpch_blocks_allowlist( $allowed_blocks, $context ) {
 	$additional_blocks = [
-		'acf/p4-gpch-block-form-progress-bar',
-		'acf/p4-gpch-block-form-counter-text',
+		'planet4-child-theme-switzerland/form-progress',
 		'acf/p4-gpch-block-donation-progress-bar',
 		'acf/p4-gpch-block-magazine-articles',
 		'planet4-child-theme-switzerland/events',

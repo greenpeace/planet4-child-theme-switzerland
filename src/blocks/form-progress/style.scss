@@ -1,0 +1,35 @@
+.form-progress {
+	font-family: var(--font-family-primary);
+	text-align: center;
+	margin: 1rem 0;
+	color: var(--grey-900);
+
+	&__track {
+		background: var(--grey-200);
+		height: 30px;
+		margin-bottom: 1rem;
+		overflow: hidden;
+		border-radius: 4px;
+	}
+
+	&__bar {
+		background: var(--gp-green-500);
+		height: 100%;
+	}
+
+	&__number {
+		color: var(--gp-green-800);
+		display: inline-block;
+		line-height: 1;
+	}
+
+	&__text {
+		font-size: 1rem;
+		margin-bottom: 0;
+		white-space: pre-wrap;
+	}
+
+	&__text--complete {
+		font-weight: 700;
+	}
+}

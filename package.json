@@ -20,7 +20,8 @@
 		"start": "wp-scripts start"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^38.0.1"
+		"@wordpress/scripts": "^38.0.1",
+		"@wordpress/server-side-render": "^7.4.1"
 	},
 	"dependencies": {
 		"@wordpress/icons": "^21.2.1",

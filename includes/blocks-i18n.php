@@ -62,3 +62,36 @@ function gpch_set_events_script_translations() {
 	);
 }
 add_action( 'init', 'gpch_set_events_script_translations', 20 );
+
+/**
+ * Load Form Progress metadata and frontend translations for Swiss locales.
+ *
+ * @return void
+ */
+function gpch_load_form_progress_translations() {
+	$locale   = determine_locale();
+	$language = strtolower( substr( $locale, 0, 2 ) );
+	if ( ! in_array( $language, [ 'de', 'fr', 'it' ], true ) ) {
+		return;
+	}
+	load_textdomain(
+		'planet4-child-theme-switzerland-form-progress',
+		get_stylesheet_directory() . '/languages/planet4-child-theme-switzerland-' . $language . '.mo',
+		$locale
+	);
+}
+add_action( 'init', 'gpch_load_form_progress_translations', 9 );
+
+/**
+ * Load the Form Progress editor translations from the theme.
+ *
+ * @return void
+ */
+function gpch_set_form_progress_script_translations() {
+	wp_set_script_translations(
+		'planet4-child-theme-switzerland-form-progress-editor-script',
+		'planet4-child-theme-switzerland',
+		get_stylesheet_directory() . '/languages'
+	);
+}
+add_action( 'init', 'gpch_set_form_progress_script_translations', 20 );

@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "planet4-child-theme-switzerland/form-progress",
+	"title": "Form Progress",
+	"description": "Display progress using Gravity Forms and global counters.",
+	"category": "gpch",
+	"icon": "chart-bar",
+	"keywords": [ "form", "petition", "counter", "progress" ],
+	"textdomain": "planet4-child-theme-switzerland-form-progress",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"supports": { "html": false, "anchor": true },
+	"styles": [
+		{ "name": "progress-bar", "label": "Progress Bar", "isDefault": true },
+		{ "name": "text-only", "label": "Text only" }
+	],
+	"attributes": {
+		"text": { "type": "string", "default": "%completed% / %target%" },
+		"goal": { "type": "number", "default": 1000 },
+		"additionalNumber": { "type": "number", "default": 0 },
+		"useFormCounter": { "type": "boolean", "default": true },
+		"formIds": { "type": "string", "default": "" },
+		"useGlobalCounter": { "type": "boolean", "default": false },
+		"globalCounterUrl": { "type": "string", "default": "" },
+		"globalCounterKey": { "type": "string", "default": "unique_count" }
+	}
+}

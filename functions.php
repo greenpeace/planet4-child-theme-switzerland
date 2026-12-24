@@ -44,6 +44,8 @@ require_once 'includes/blocks/magazine-tile.php';
 // Events block.
 require_once 'includes/blocks/events.php';
 
+require_once 'includes/blocks/form-progress.php';
+
 // P2P sharing block.
 require_once 'includes/blocks/p2p-share.php';
 
